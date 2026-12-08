@@ -75,21 +75,31 @@ button{cursor:pointer}
  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;
 }
 .channel{
- position:relative;min-height:115px;border-radius:13px;
+ position:relative;min-height:125px;border-radius:13px;
  border:1px solid #493a20;
  background:linear-gradient(145deg,#202020,#0d0d0d);
- color:#fff;padding:12px 6px;
+ color:#fff;padding:10px 6px;
  display:flex;flex-direction:column;align-items:center;
- justify-content:center;gap:8px;
+ justify-content:center;gap:7px;
 }
 .channel:active{transform:scale(.98)}
+
+/* مساحة موحدة لشعارات القنوات */
+.channel-logo{
+ display:block;
+ width:100px;
+ height:68px;
+ max-width:90%;
+ object-fit:contain;
+ object-position:center;
+ background:#fff;
+ border-radius:9px;
+ padding:2px;
+ flex-shrink:0;
+}
 .fallback{
  color:#f1d27d;font-weight:bold;font-size:14px;
  text-align:center;line-height:1.5;
-}
-.channel-logo{
- width:66px;height:66px;object-fit:contain;
- background:#fff;border-radius:10px;padding:4px;
 }
 .num{font-size:12px;color:#ddd}
 .num.gold{color:var(--gold)}
@@ -100,7 +110,9 @@ button{cursor:pointer}
  display:flex;align-items:center;gap:10px;text-align:right;
  min-height:85px;
 }
-.news-card .channel-logo{width:48px;height:48px;flex-shrink:0}
+.news-card .channel-logo{
+ width:65px;height:52px;max-width:65px;flex-shrink:0;
+}
 .news-card b{color:var(--gold);display:block;margin-bottom:5px}
 .small{font-size:12px;color:var(--muted);line-height:1.7}
 .empty{
@@ -131,12 +143,21 @@ input,select{
 #manageList .btn{padding:9px 12px;font-size:12px}
 .manage-row{display:flex;align-items:center;gap:10px}
 .manage-logo{
- width:48px;height:48px;object-fit:contain;background:#fff;
- border-radius:8px;padding:3px;flex-shrink:0;
+ width:75px;height:55px;max-width:75px;object-fit:contain;
+ object-position:center;background:#fff;
+ border-radius:8px;padding:2px;flex-shrink:0;
 }
 .logo-preview{
- width:105px;height:105px;object-fit:contain;background:#fff;
- border:1px solid var(--gold);border-radius:12px;padding:5px;
+ display:block;
+ width:180px;
+ height:105px;
+ max-width:100%;
+ object-fit:contain;
+ object-position:center;
+ background:#fff;
+ border:1px solid var(--gold);
+ border-radius:12px;
+ padding:3px;
  margin-top:12px;
 }
 .logo-upload{
@@ -178,6 +199,7 @@ a{color:var(--gold)}
 [hidden]{display:none!important}
 @media(max-width:380px){
  .channel-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .channel-logo{width:105px;height:68px}
  .nav-item{font-size:10px}
  .nav-item .ico{font-size:19px}
 }
@@ -267,7 +289,7 @@ a{color:var(--gold)}
 
   <label>شعار القناة</label>
   <input id="channelLogo" class="logo-upload" type="file" accept="image/png,image/jpeg,image/webp">
-  <p class="small">اختر صورة شعار القناة من الصور أو الملفات. الحد الأقصى 5 ميجابايت.</p>
+  <p class="small">اختر صورة شعار القناة. سيقص التطبيق الهوامش الزائدة ويضبط الشعار تلقائياً. الحد الأقصى 5 ميجابايت.</p>
   <img id="logoPreview" class="logo-preview" alt="معاينة الشعار" hidden>
   <div>
    <button type="button" class="btn secondary remove-logo" id="removeLogo" hidden>إزالة الشعار</button>
@@ -552,6 +574,7 @@ const logoInput=document.getElementById('channelLogo');
 const logoPreview=document.getElementById('logoPreview');
 const removeLogo=document.getElementById('removeLogo');
 
+/* عرض معاينة الشعار */
 function showLogoPreview(src){
  selectedLogo=src||'';
  logoPreview.hidden=!selectedLogo;
@@ -562,6 +585,107 @@ function showLogoPreview(src){
  }else{
   logoPreview.removeAttribute('src');
  }
+}
+
+/*
+  معالجة الشعار:
+  1- قراءة الصورة.
+  2- اكتشاف المساحة الفعلية للشعار.
+  3- قص الهوامش البيضاء والشفافة الزائدة.
+  4- وضع الشعار في مساحة موحدة.
+  5- الحفاظ على نسبة أبعاد الشعار دون تشويه.
+*/
+function normalizeLogo(image){
+ const sourceCanvas=document.createElement('canvas');
+ sourceCanvas.width=image.naturalWidth||image.width;
+ sourceCanvas.height=image.naturalHeight||image.height;
+
+ const sourceCtx=sourceCanvas.getContext('2d',{willReadFrequently:true});
+ sourceCtx.drawImage(image,0,0,sourceCanvas.width,sourceCanvas.height);
+
+ const width=sourceCanvas.width;
+ const height=sourceCanvas.height;
+ const pixels=sourceCtx.getImageData(0,0,width,height).data;
+
+ let minX=width,minY=height,maxX=-1,maxY=-1;
+
+ for(let y=0;y<height;y++){
+  for(let x=0;x<width;x++){
+   const i=(y*width+x)*4;
+   const r=pixels[i];
+   const g=pixels[i+1];
+   const b=pixels[i+2];
+   const a=pixels[i+3];
+
+   const transparent=a<25;
+   const nearlyWhite=r>244&&g>244&&b>244;
+   const nearlyBlack=r<7&&g<7&&b<7;
+
+   if(!transparent&&!nearlyWhite&&!nearlyBlack){
+    minX=Math.min(minX,x);
+    minY=Math.min(minY,y);
+    maxX=Math.max(maxX,x);
+    maxY=Math.max(maxY,y);
+   }
+  }
+ }
+
+ /*
+   إذا كانت الصورة شعاراً أبيض أو أسود بالكامل،
+   نستخدم الصورة كاملة بدلاً من قصها بالخطأ.
+ */
+ if(maxX<0||maxY<0){
+  minX=0;minY=0;maxX=width-1;maxY=height-1;
+ }
+
+ let cropW=maxX-minX+1;
+ let cropH=maxY-minY+1;
+
+ /*
+   هامش بسيط حول الشعار بعد القص.
+ */
+ const marginX=Math.round(cropW*0.035);
+ const marginY=Math.round(cropH*0.06);
+
+ minX=Math.max(0,minX-marginX);
+ minY=Math.max(0,minY-marginY);
+ cropW=Math.min(width-minX,cropW+marginX*2);
+ cropH=Math.min(height-minY,cropH+marginY*2);
+
+ /*
+   مساحة موحدة لجميع الشعارات.
+   يتم احتواء الشعار داخلها دون تمديد.
+ */
+ const output=document.createElement('canvas');
+ output.width=400;
+ output.height=220;
+
+ const ctx=output.getContext('2d');
+ ctx.fillStyle='#ffffff';
+ ctx.fillRect(0,0,output.width,output.height);
+
+ const paddingX=18;
+ const paddingY=18;
+ const availableW=output.width-paddingX*2;
+ const availableH=output.height-paddingY*2;
+
+ const scale=Math.min(
+  availableW/cropW,
+  availableH/cropH
+ );
+
+ const drawW=cropW*scale;
+ const drawH=cropH*scale;
+ const drawX=(output.width-drawW)/2;
+ const drawY=(output.height-drawH)/2;
+
+ ctx.drawImage(
+  sourceCanvas,
+  minX,minY,cropW,cropH,
+  drawX,drawY,drawW,drawH
+ );
+
+ return output.toDataURL('image/jpeg',0.90);
 }
 
 logoInput.addEventListener('change',()=>{
@@ -586,22 +710,12 @@ logoInput.addEventListener('change',()=>{
   const img=new Image();
 
   img.onload=()=>{
-   const canvas=document.createElement('canvas');
-   const maxSize=320;
-   let w=img.width,h=img.height;
-   const scale=Math.min(1,maxSize/Math.max(w,h));
-   w=Math.round(w*scale);
-   h=Math.round(h*scale);
-
-   canvas.width=w;
-   canvas.height=h;
-
-   const ctx=canvas.getContext('2d');
-   ctx.fillStyle='#ffffff';
-   ctx.fillRect(0,0,w,h);
-   ctx.drawImage(img,0,0,w,h);
-
-   showLogoPreview(canvas.toDataURL('image/jpeg',0.78));
+   try{
+    const processedLogo=normalizeLogo(img);
+    showLogoPreview(processedLogo);
+   }catch(error){
+    alert('تعذرت معالجة الشعار. جرّب صورة أخرى.');
+   }
   };
 
   img.onerror=()=>alert('تعذر قراءة الصورة');
@@ -680,7 +794,7 @@ document.getElementById('saveChannel').onclick=()=>{
   url:validUrl(url),
   schedule:validUrl(schedule),
   favorite:old?.favorite||false,
-  logo:selectedLogo
+  logo:selectedLogo||(old?.logo||'')
  };
 
  const previous=channels.slice();
