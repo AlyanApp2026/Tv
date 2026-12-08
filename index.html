@@ -1,10 +1,9 @@
+
 <!doctype html>
 <html lang="ar" dir="rtl">
-
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-
 <title>ABO FAHAD TV</title>
 
 <meta name="theme-color" content="#050505">
@@ -12,54 +11,278 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="ABO FAHAD TV">
 
-<!-- أيقونة الآيفون -->
 <link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png?v=2">
-
-<!-- أيقونات المتصفحات والأجهزة الأخرى -->
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=2">
 <link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png?v=2">
-
-<!-- إعدادات التطبيق -->
 <link rel="manifest" href="manifest.json">
 
 <style>
-:root{--gold:#e8c45d;--gold2:#b88b2c;--bg:#050505;--panel:#111;--muted:#aaa}
-*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#050505;color:#fff;font-family:Arial,Tahoma,sans-serif}
+:root{
+ --gold:#e8c45d;
+ --gold2:#b88b2c;
+ --bg:#050505;
+ --panel:#111;
+ --panel2:#191919;
+ --muted:#aaa;
+ --line:#302719;
+}
+*{box-sizing:border-box}
+html,body{
+ margin:0;min-height:100%;
+ background:var(--bg);color:#fff;
+ font-family:Arial,Tahoma,sans-serif;
+}
+body{padding-bottom:90px}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.app{width:100%;max-width:850px;margin:auto;padding-bottom:20px}
+.brand{
+ display:block;width:100%;height:auto;max-height:190px;
+ object-fit:contain;background:#050505;
+}
+.page{display:none;padding:15px}
+.page.active{display:block}
+.search-wrap{padding:14px 0}
+.search{
+ width:100%;height:47px;border:1px solid #3a3020;
+ border-radius:12px;background:#151515;color:#fff;
+ padding:0 15px;outline:none;
+}
+.search:focus,input:focus,select:focus{border-color:var(--gold)}
+.categories{
+ display:flex;gap:8px;overflow-x:auto;padding:5px 0 15px;
+ scrollbar-width:none;
+}
+.categories button{
+ white-space:nowrap;background:#151515;color:#ccc;
+ border:1px solid #40331c;border-radius:20px;
+ padding:10px 17px;font-size:13px;
+}
+.categories button.active{
+ background:linear-gradient(135deg,var(--gold),var(--gold2));
+ color:#111;border-color:var(--gold);font-weight:bold;
+}
+.banner{
+ display:block;margin:12px 0;border-radius:13px;
+ overflow:hidden;border:1px solid #493a1e;
+}
+.banner img{display:block;width:100%;height:auto;min-height:75px;object-fit:cover}
+.dots{display:flex;justify-content:center;gap:7px;padding:2px}
+.dot{width:6px;height:6px;background:#65542d;border-radius:50%}
+.dot:first-child{background:var(--gold)}
+.section{margin:22px 0}
+.section-head{
+ display:flex;align-items:center;justify-content:space-between;
+ border-bottom:1px solid var(--line);padding-bottom:11px;margin-bottom:13px;
+}
+.section-head .name{color:var(--gold);font-size:17px;font-weight:bold}
+.more{
+ background:none;border:0;color:var(--gold);
+ font-size:13px;padding:5px;
+}
+.channel-grid{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;
+}
+.channel{
+ position:relative;min-height:95px;border-radius:13px;
+ border:1px solid #493a20;
+ background:linear-gradient(145deg,#202020,#0d0d0d);
+ color:#fff;padding:13px 6px;
+ display:flex;flex-direction:column;align-items:center;
+ justify-content:center;gap:8px;
+}
+.channel:active{transform:scale(.98)}
+.fallback{
+ color:#f1d27d;font-weight:bold;font-size:14px;
+ text-align:center;line-height:1.5;
+}
+.num{
+ font-size:12px;color:#ddd;
+}
+.num.gold{color:var(--gold)}
+.news-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.news-card{
+ background:var(--panel2);border:1px solid var(--line);
+ color:white;border-radius:12px;padding:15px;
+ display:flex;flex-direction:column;gap:9px;text-align:right;
+}
+.small{font-size:12px;color:var(--muted);line-height:1.7}
+.empty{
+ color:var(--muted);text-align:center;padding:25px 10px;
+ background:#111;border:1px solid #29231a;border-radius:12px;
+}
+.gold-title{color:var(--gold);font-size:21px;margin:8px 0 20px}
+.card{
+ background:var(--panel);border:1px solid #302719;
+ border-radius:14px;padding:16px;margin:14px 0;
+}
+.card h3{color:var(--gold);margin:0 0 15px;font-size:17px}
+.card p{line-height:1.8;color:#ddd}
+label{display:block;color:#ddd;font-size:13px;margin:13px 0 7px}
+input,select{
+ width:100%;height:45px;padding:0 12px;
+ background:#080808;color:#fff;border:1px solid #393027;
+ border-radius:9px;outline:none;
+}
+.form-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.btn{
+ background:linear-gradient(135deg,var(--gold),var(--gold2));
+ color:#111;border:0;border-radius:9px;
+ padding:11px 17px;font-weight:bold;
+}
+.btn.secondary{
+ background:#242424;color:var(--gold);
+ border:1px solid #514124;
+}
+#manageList .card{margin:10px 0;padding:13px}
+#manageList .form-actions{margin-top:10px}
+#manageList .btn{padding:9px 12px;font-size:12px}
+.bottom-nav{
+ position:fixed;bottom:0;left:0;right:0;z-index:50;
+ display:flex;justify-content:space-around;align-items:center;
+ background:rgba(10,10,10,.97);
+ border-top:1px solid #493a20;
+ padding:9px 3px calc(9px + env(safe-area-inset-bottom));
+}
+.nav-item{
+ flex:1;display:flex;flex-direction:column;align-items:center;
+ gap:4px;background:none;border:0;color:#888;
+ font-size:11px;padding:3px 0;
+}
+.nav-item .ico{font-size:21px;line-height:24px}
+.nav-item.active{color:var(--gold)}
+.player{
+ display:none;position:fixed;inset:0;z-index:100;
+ background:rgba(0,0,0,.94);align-items:center;justify-content:center;
+ padding:15px;
+}
+.player.open{display:flex}
+.player-box{
+ width:100%;max-width:750px;background:#111;
+ border:1px solid #59451e;border-radius:14px;padding:14px;
+}
+.player-top{
+ display:flex;justify-content:space-between;align-items:center;
+ color:var(--gold);margin-bottom:12px;
+}
+.close{
+ background:#292929;color:#fff;border:1px solid #59451e;
+ padding:8px 12px;border-radius:8px;
+}
+video{width:100%;max-height:65vh;background:#000;border-radius:9px}
+a{color:var(--gold)}
+[hidden]{display:none!important}
+@media(max-width:380px){
+ .channel-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .nav-item{font-size:10px}
+ .nav-item .ico{font-size:19px}
+}
 </style>
 </head>
 
 <body>
 <div class="app">
-  <img class="brand" src="assets/header-brand.jpg" alt="ABO FAHAD TV">
-  <main id="homePage" class="page active" style="padding:0">
-    <div class="search-wrap"><input class="search" id="search" placeholder="⌕  البحث عن قناة..." autocomplete="off"></div>
-    <div class="categories" id="categories">
-      <button class="active" data-cat="all">الكل</button><button data-cat="bein">beIN SPORTS</button><button data-cat="thamanyah">THAMANYAH</button><button data-cat="other">رياضة أخرى</button>
-    </div>
-    <a class="banner" href="#" data-banner="bein"><img src="assets/bein-banner.jpg" alt="beIN SPORTS"></a>
-    <div class="dots"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
-    <a class="banner" href="#" data-banner="thamanyah"><img src="assets/thamanyah-banner.jpg" alt="THAMANYAH"></a>
-    <div id="channelSections"></div>
-    <section class="section" id="newsSection">
-      <div class="section-head"><span class="name">قنوات الأخبار</span><button class="more" data-news-more>المزيد ←</button></div>
-      <div class="news-list" id="newsList"></div>
-    </section>
-  </main>
-  <section id="favoritesPage" class="page"><h2 class="gold-title">المفضلة</h2><div id="favoritesList"></div></section>
-  <section id="schedulePage" class="page"><h2 class="gold-title">الجدول</h2><div class="card"><p>يمكنك إضافة روابط صفحات الجداول الرسمية من إدارة القنوات.</p><div id="scheduleLinks"></div></div></section>
-  <section id="aboutPage" class="page"><h2 class="gold-title">حول التطبيق</h2><div class="card"><h3>ABO FAHAD TV</h3><p>واجهة لمتابعة قنواتك المفضلة والوصول إلى روابط البث التي تضيفها بنفسك.</p><p class="small">أضف روابط البث التي تملك حق استخدامها. لا يتضمن التطبيق روابط بث افتراضية أو غير مرخصة.</p><div style="text-align:center;color:var(--gold);padding:18px 0">تصميم أبو فهد 0554727575</div></div></section>
-  <section id="settingsPage" class="page"><h2 class="gold-title">الإعدادات</h2>
-    <div class="card"><h3>إدارة القنوات</h3><div id="manageList"></div></div>
-    <div class="card"><h3 id="formTitle">إضافة قناة</h3>
-      <label>اسم القناة</label><input id="channelName" placeholder="مثال: beIN SPORTS 1">
-      <label>التصنيف</label><select id="channelCategory"><option value="bein">beIN SPORTS</option><option value="thamanyah">THAMANYAH</option><option value="other">رياضة أخرى</option><option value="news">أخبار</option></select>
-      <label>رابط البث (اختياري)</label><input id="channelUrl" type="url" placeholder="https://...m3u8">
-      <label>رابط الجدول الرسمي (اختياري)</label><input id="channelSchedule" type="url" placeholder="https://...">
-      <div class="form-actions"><button class="btn" id="saveChannel">حفظ القناة</button><button class="btn secondary" id="cancelEdit" hidden>إلغاء</button></div>
-    </div>
-    <div class="card"><h3>النسخ الاحتياطي</h3><div class="form-actions"><button class="btn" id="exportData">تصدير JSON</button><button class="btn secondary" id="importButton">استيراد JSON</button><input id="importFile" type="file" accept="application/json,.json" hidden></div></div>
+
+<img class="brand" src="assets/header-brand.jpg" alt="ABO FAHAD TV">
+
+<main id="homePage" class="page active" style="padding:0">
+ <div class="search-wrap" style="padding:14px 15px">
+  <input class="search" id="search" placeholder="⌕  البحث عن قناة..." autocomplete="off">
+ </div>
+
+ <div class="categories" id="categories" style="padding-right:15px;padding-left:15px">
+  <button class="active" data-cat="all">الكل</button>
+  <button data-cat="bein">beIN SPORTS</button>
+  <button data-cat="thamanyah">THAMANYAH</button>
+  <button data-cat="other">رياضة أخرى</button>
+ </div>
+
+ <div style="padding:0 15px">
+  <a class="banner" href="#" data-banner="bein">
+   <img src="assets/bein-banner.jpg" alt="beIN SPORTS">
+  </a>
+  <div class="dots"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+  <a class="banner" href="#" data-banner="thamanyah">
+   <img src="assets/thamanyah-banner.jpg" alt="THAMANYAH">
+  </a>
+  <div id="channelSections"></div>
+  <section class="section" id="newsSection">
+   <div class="section-head">
+    <span class="name">قنوات الأخبار</span>
+    <button class="more" data-news-more>المزيد ←</button>
+   </div>
+   <div class="news-list" id="newsList"></div>
   </section>
+ </div>
+</main>
+
+<section id="favoritesPage" class="page">
+ <h2 class="gold-title">المفضلة</h2>
+ <div id="favoritesList"></div>
+</section>
+
+<section id="schedulePage" class="page">
+ <h2 class="gold-title">الجدول</h2>
+ <div class="card">
+  <p>يمكنك إضافة روابط صفحات الجداول الرسمية من إدارة القنوات.</p>
+  <div id="scheduleLinks"></div>
+ </div>
+</section>
+
+<section id="aboutPage" class="page">
+ <h2 class="gold-title">حول التطبيق</h2>
+ <div class="card">
+  <h3>ABO FAHAD TV</h3>
+  <p>واجهة لمتابعة قنواتك المفضلة والوصول إلى روابط البث التي تضيفها بنفسك.</p>
+  <p class="small">أضف روابط البث التي تملك حق استخدامها. لا يتضمن التطبيق روابط بث افتراضية أو غير مرخصة.</p>
+  <div style="text-align:center;color:var(--gold);padding:18px 0">تصميم أبو فهد 0554727575</div>
+ </div>
+</section>
+
+<section id="settingsPage" class="page">
+ <h2 class="gold-title">الإعدادات</h2>
+
+ <div class="card">
+  <h3>إدارة القنوات</h3>
+  <div id="manageList"></div>
+ </div>
+
+ <div class="card">
+  <h3 id="formTitle">إضافة قناة</h3>
+  <label>اسم القناة</label>
+  <input id="channelName" placeholder="مثال: beIN SPORTS 1">
+
+  <label>التصنيف</label>
+  <select id="channelCategory">
+   <option value="bein">beIN SPORTS</option>
+   <option value="thamanyah">THAMANYAH</option>
+   <option value="other">رياضة أخرى</option>
+   <option value="news">أخبار</option>
+  </select>
+
+  <label>رابط البث (اختياري)</label>
+  <input id="channelUrl" type="url" placeholder="https://...m3u8">
+
+  <label>رابط الجدول الرسمي (اختياري)</label>
+  <input id="channelSchedule" type="url" placeholder="https://...">
+
+  <div class="form-actions">
+   <button class="btn" id="saveChannel">حفظ القناة</button>
+   <button class="btn secondary" id="cancelEdit" hidden>إلغاء</button>
+  </div>
+ </div>
+
+ <div class="card">
+  <h3>النسخ الاحتياطي</h3>
+  <div class="form-actions">
+   <button class="btn" id="exportData">تصدير JSON</button>
+   <button class="btn secondary" id="importButton">استيراد JSON</button>
+   <input id="importFile" type="file" accept="application/json,.json" hidden>
+  </div>
+ </div>
+</section>
 </div>
+
 <nav class="bottom-nav">
  <button class="nav-item active" data-page="homePage"><span class="ico">⌂</span>الرئيسية</button>
  <button class="nav-item" data-page="favoritesPage"><span class="ico">☆</span>المفضلة</button>
@@ -67,58 +290,400 @@
  <button class="nav-item" data-page="aboutPage"><span class="ico">♜</span>حول التطبيق</button>
  <button class="nav-item" data-page="settingsPage"><span class="ico">⚙</span>الإعدادات</button>
 </nav>
-<div class="player" id="player"><div class="player-box"><div class="player-top"><b id="playerTitle">تشغيل القناة</b><button class="close" id="closePlayer">إغلاق ✕</button></div><video id="video" controls playsinline></video><p class="small" id="playerMessage"></p></div></div>
+
+<div class="player" id="player">
+ <div class="player-box">
+  <div class="player-top">
+   <b id="playerTitle">تشغيل القناة</b>
+   <button class="close" id="closePlayer">إغلاق ✕</button>
+  </div>
+  <video id="video" controls playsinline></video>
+  <p class="small" id="playerMessage"></p>
+ </div>
+</div>
+
 <script>
 const STORE='abo_fahad_tv_channels_v1';
+
 const defaults=[
- ['beIN SPORTS 1','bein',''],['beIN SPORTS 2','bein',''],['beIN SPORTS 3','bein',''],['beIN SPORTS NEWS','bein',''],
- ['ثمانية 1','thamanyah',''],['ثمانية 2','thamanyah',''],['ثمانية 3','thamanyah',''],['ثمانية 4K','thamanyah',''],
- ['العربية','news',''],['الحدث','news',''],['الجزيرة','news',''],['سكاي نيوز عربية','news',''],
- ['رياضة أخرى 1','other',''],['رياضة أخرى 2','other','']
-].map((x,i)=>({id:'d'+i,name:x[0],category:x[1],url:x[2],schedule:'',favorite:false,lockedDefault:true}));
+ ['beIN SPORTS 1','bein',''],
+ ['beIN SPORTS 2','bein',''],
+ ['beIN SPORTS 3','bein',''],
+ ['beIN SPORTS NEWS','bein',''],
+ ['ثمانية 1','thamanyah',''],
+ ['ثمانية 2','thamanyah',''],
+ ['ثمانية 3','thamanyah',''],
+ ['ثمانية 4K','thamanyah',''],
+ ['العربية','news',''],
+ ['الحدث','news',''],
+ ['الجزيرة','news',''],
+ ['سكاي نيوز عربية','news',''],
+ ['رياضة أخرى 1','other',''],
+ ['رياضة أخرى 2','other','']
+].map((x,i)=>({
+ id:'d'+i,name:x[0],category:x[1],url:x[2],
+ schedule:'',favorite:false,lockedDefault:true
+}));
+
+function load(){
+ try{
+  const x=JSON.parse(localStorage.getItem(STORE));
+  return Array.isArray(x)?x:defaults.map(x=>({...x}));
+ }catch{
+  return defaults.map(x=>({...x}));
+ }
+}
+
 let channels=load(),editingId=null,category='all';
-function load(){try{const x=JSON.parse(localStorage.getItem(STORE));return Array.isArray(x)?x:defaults.map(x=>({...x}))}catch{return defaults.map(x=>({...x}))}}
-function save(){localStorage.setItem(STORE,JSON.stringify(channels))}
-function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-const labels={bein:'قنوات beIN SPORTS',thamanyah:'قنوات THAMANYAH',other:'رياضة أخرى',news:'قنوات الأخبار'};
-function tile(c){let label=c.name.replace('beIN SPORTS','beIN<br>SPORTS').replace('ثمانية','ثمانية');return `<button class="channel" data-play="${esc(c.id)}"><span class="fallback">${label}</span>${c.category==='bein'?`<span class="num">${esc(c.name.match(/NEWS/i)?'NEWS':(c.name.match(/\d+/)||[''])[0])}</span>`:c.category==='thamanyah'?`<span class="num gold">${esc(c.name.match(/4K/i)?'4K':(c.name.match(/\d+/)||[''])[0])}</span>`:''}</button>`}
+
+function save(){
+ localStorage.setItem(STORE,JSON.stringify(channels));
+}
+
+function esc(s=''){
+ return String(s).replace(/[&<>"']/g,c=>({
+  '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+ }[c]));
+}
+
+const labels={
+ bein:'قنوات beIN SPORTS',
+ thamanyah:'قنوات THAMANYAH',
+ other:'رياضة أخرى',
+ news:'قنوات الأخبار'
+};
+
+function tile(c){
+ let label=esc(c.name).replace(/beIN SPORTS/g,'beIN<br>SPORTS');
+ return `
+ <button class="channel" data-play="${esc(c.id)}">
+  <span class="fallback">${label}</span>
+  ${c.category==='bein'
+   ?`<span class="num">${esc(c.name.match(/NEWS/i)?'NEWS':(c.name.match(/\d+/)||[''])[0])}</span>`
+   :c.category==='thamanyah'
+   ?`<span class="num gold">${esc(c.name.match(/4K/i)?'4K':(c.name.match(/\d+/)||[''])[0])}</span>`
+   :''}
+ </button>`;
+}
+
 function renderHome(){
  const q=document.getElementById('search').value.trim().toLowerCase();
- const cats=category==='all'?['bein','thamanyah','other']: [category];
+ const cats=category==='all'?['bein','thamanyah','other']:[category];
  let out='';
- cats.forEach(cat=>{const list=channels.filter(c=>c.category===cat&&c.name.toLowerCase().includes(q));if(list.length)out+=`<section class="section"><div class="section-head"><span class="name">${labels[cat]}</span><button class="more" data-filter="${cat}">المزيد ←</button></div><div class="channel-grid">${list.map(tile).join('')}</div></section>`});
- document.getElementById('channelSections').innerHTML=out||'<div class="empty">لا توجد قنوات مطابقة</div>';
- const news=channels.filter(c=>c.category==='news'&&c.name.toLowerCase().includes(q));
- document.getElementById('newsList').innerHTML=news.map(c=>`<button class="news-card" data-play="${esc(c.id)}"><b>${esc(c.name)}</b><span class="small">اضغط للتشغيل</span></button>`).join('')||'<div class="empty">لا توجد قنوات أخبار</div>';
- document.getElementById('newsSection').style.display=(category==='all'||category==='news')?'block':'none';
+
+ cats.forEach(cat=>{
+  const list=channels.filter(c=>
+   c.category===cat&&c.name.toLowerCase().includes(q)
+  );
+  if(list.length){
+   out+=`
+   <section class="section">
+    <div class="section-head">
+     <span class="name">${labels[cat]}</span>
+     <button class="more" data-filter="${cat}">المزيد ←</button>
+    </div>
+    <div class="channel-grid">${list.map(tile).join('')}</div>
+   </section>`;
+  }
+ });
+
+ document.getElementById('channelSections').innerHTML=
+  out||'<div class="empty">لا توجد قنوات مطابقة</div>';
+
+ const news=channels.filter(c=>
+  c.category==='news'&&c.name.toLowerCase().includes(q)
+ );
+
+ document.getElementById('newsList').innerHTML=
+  news.map(c=>`
+   <button class="news-card" data-play="${esc(c.id)}">
+    <b>${esc(c.name)}</b>
+    <span class="small">اضغط للتشغيل</span>
+   </button>`
+  ).join('')||'<div class="empty">لا توجد قنوات أخبار</div>';
+
+ document.getElementById('newsSection').style.display=
+  (category==='all'||category==='news')?'block':'none';
 }
-function renderFavorites(){const list=channels.filter(c=>c.favorite);document.getElementById('favoritesList').innerHTML=list.length?`<div class="channel-grid">${list.map(tile).join('')}</div>`:'<div class="empty">لم تضف قنوات للمفضلة بعد</div>'}
-function renderManage(){document.getElementById('manageList').innerHTML=channels.map(c=>`<div class="card"><b>${esc(c.name)}</b><div class="small">${labels[c.category]||c.category} · ${c.url?'رابط بث مضاف':'لا يوجد رابط بث'}</div><div class="form-actions"><button class="btn secondary" data-edit="${esc(c.id)}">تعديل</button><button class="btn secondary" data-delete="${esc(c.id)}">حذف</button><button class="btn secondary" data-fav="${esc(c.id)}">${c.favorite?'إزالة من المفضلة':'إضافة للمفضلة'}</button></div></div>`).join('')}
-function renderAll(){renderHome();renderFavorites();renderManage();document.getElementById('scheduleLinks').innerHTML=channels.filter(c=>c.schedule).map(c=>`<p><a style="color:var(--gold)" href="${esc(c.schedule)}" target="_blank" rel="noopener">${esc(c.name)} — الجدول</a></p>`).join('')||'<p class="small">لا توجد روابط جداول مضافة.</p>'}
-function page(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.page===id));if(id==='homePage')renderHome()}
-document.querySelectorAll('.nav-item').forEach(b=>b.onclick=()=>page(b.dataset.page));
-document.querySelectorAll('.categories button').forEach(b=>b.onclick=()=>{category=b.dataset.cat;document.querySelectorAll('.categories button').forEach(x=>x.classList.toggle('active',x===b));renderHome()});
-document.getElementById('search').addEventListener('input',renderHome);
-document.addEventListener('click',e=>{
- const play=e.target.closest('[data-play]');if(play){openPlayer(play.dataset.play);return}
- const filter=e.target.closest('[data-filter]');if(filter){category=filter.dataset.filter;document.querySelectorAll('.categories button').forEach(x=>x.classList.toggle('active',x.dataset.cat===category));page('homePage');renderHome();return}
- const edit=e.target.closest('[data-edit]');if(edit){editChannel(edit.dataset.edit);return}
- const del=e.target.closest('[data-delete]');if(del){if(confirm('هل تريد حذف هذه القناة؟')){channels=channels.filter(c=>c.id!==del.dataset.delete);save();renderAll()}return}
- const fav=e.target.closest('[data-fav]');if(fav){const c=channels.find(c=>c.id===fav.dataset.fav);if(c)c.favorite=!c.favorite;save();renderAll();return}
- if(e.target.closest('[data-news-more]')){category='news';page('homePage');renderHome()}
+
+function renderFavorites(){
+ const list=channels.filter(c=>c.favorite);
+ document.getElementById('favoritesList').innerHTML=
+  list.length
+   ?`<div class="channel-grid">${list.map(tile).join('')}</div>`
+   :'<div class="empty">لم تضف قنوات للمفضلة بعد</div>';
+}
+
+function renderManage(){
+ document.getElementById('manageList').innerHTML=channels.map(c=>`
+  <div class="card">
+   <b>${esc(c.name)}</b>
+   <div class="small">
+    ${labels[c.category]||c.category} ·
+    ${c.url?'رابط بث مضاف':'لا يوجد رابط بث'}
+   </div>
+   <div class="form-actions">
+    <button class="btn secondary" data-edit="${esc(c.id)}">تعديل</button>
+    <button class="btn secondary" data-delete="${esc(c.id)}">حذف</button>
+    <button class="btn secondary" data-fav="${esc(c.id)}">
+     ${c.favorite?'إزالة من المفضلة':'إضافة للمفضلة'}
+    </button>
+   </div>
+  </div>`
+ ).join('');
+}
+
+function renderAll(){
+ renderHome();
+ renderFavorites();
+ renderManage();
+
+ document.getElementById('scheduleLinks').innerHTML=
+  channels.filter(c=>c.schedule).map(c=>`
+   <p><a href="${esc(c.schedule)}" target="_blank" rel="noopener">
+    ${esc(c.name)} — الجدول
+   </a></p>`
+  ).join('')||'<p class="small">لا توجد روابط جداول مضافة.</p>';
+}
+
+function page(id){
+ document.querySelectorAll('.page').forEach(p=>
+  p.classList.toggle('active',p.id===id)
+ );
+ document.querySelectorAll('.nav-item').forEach(b=>
+  b.classList.toggle('active',b.dataset.page===id)
+ );
+ if(id==='homePage')renderHome();
+}
+
+document.querySelectorAll('.nav-item').forEach(b=>{
+ b.onclick=()=>page(b.dataset.page);
 });
-document.querySelectorAll('[data-banner]').forEach(a=>a.onclick=e=>{e.preventDefault();category=a.dataset.banner;document.querySelectorAll('.categories button').forEach(x=>x.classList.toggle('active',x.dataset.cat===category));renderHome()});
-function resetForm(){editingId=null;document.getElementById('formTitle').textContent='إضافة قناة';document.getElementById('channelName').value='';document.getElementById('channelUrl').value='';document.getElementById('channelSchedule').value='';document.getElementById('channelCategory').value='bein';document.getElementById('cancelEdit').hidden=true}
-function editChannel(id){const c=channels.find(x=>x.id===id);if(!c)return;editingId=id;document.getElementById('formTitle').textContent='تعديل القناة';document.getElementById('channelName').value=c.name;document.getElementById('channelCategory').value=c.category;document.getElementById('channelUrl').value=c.url||'';document.getElementById('channelSchedule').value=c.schedule||'';document.getElementById('cancelEdit').hidden=false;page('settingsPage');document.getElementById('channelName').scrollIntoView({behavior:'smooth',block:'center'})}
-function validUrl(v){if(!v)return '';try{const u=new URL(v);return ['http:','https:'].includes(u.protocol)?u.href:''}catch{return ''}}
-document.getElementById('saveChannel').onclick=()=>{const name=document.getElementById('channelName').value.trim();if(!name){alert('اكتب اسم القناة');return}const url=document.getElementById('channelUrl').value.trim(),schedule=document.getElementById('channelSchedule').value.trim();if(url&&!validUrl(url)){alert('رابط البث يجب أن يبدأ بـ https:// أو http://');return}if(schedule&&!validUrl(schedule)){alert('رابط الجدول غير صحيح');return}const obj={id:editingId||('c'+Date.now()),name,category:document.getElementById('channelCategory').value,url:validUrl(url),schedule:validUrl(schedule),favorite:channels.find(c=>c.id===editingId)?.favorite||false};if(editingId){channels=channels.map(c=>c.id===editingId?obj:c)}else channels.push(obj);save();resetForm();renderAll();alert('تم حفظ القناة')};
+
+document.querySelectorAll('.categories button').forEach(b=>{
+ b.onclick=()=>{
+  category=b.dataset.cat;
+  document.querySelectorAll('.categories button').forEach(x=>
+   x.classList.toggle('active',x===b)
+  );
+  renderHome();
+ };
+});
+
+document.getElementById('search').addEventListener('input',renderHome);
+
+document.addEventListener('click',e=>{
+ const play=e.target.closest('[data-play]');
+ if(play){openPlayer(play.dataset.play);return}
+
+ const filter=e.target.closest('[data-filter]');
+ if(filter){
+  category=filter.dataset.filter;
+  document.querySelectorAll('.categories button').forEach(x=>
+   x.classList.toggle('active',x.dataset.cat===category)
+  );
+  page('homePage');
+  renderHome();
+  return;
+ }
+
+ const edit=e.target.closest('[data-edit]');
+ if(edit){editChannel(edit.dataset.edit);return}
+
+ const del=e.target.closest('[data-delete]');
+ if(del){
+  if(confirm('هل تريد حذف هذه القناة؟')){
+   channels=channels.filter(c=>c.id!==del.dataset.delete);
+   save();renderAll();
+  }
+  return;
+ }
+
+ const fav=e.target.closest('[data-fav]');
+ if(fav){
+  const c=channels.find(c=>c.id===fav.dataset.fav);
+  if(c)c.favorite=!c.favorite;
+  save();renderAll();return;
+ }
+
+ if(e.target.closest('[data-news-more]')){
+  category='news';
+  page('homePage');
+  renderHome();
+ }
+});
+
+document.querySelectorAll('[data-banner]').forEach(a=>{
+ a.onclick=e=>{
+  e.preventDefault();
+  category=a.dataset.banner;
+  document.querySelectorAll('.categories button').forEach(x=>
+   x.classList.toggle('active',x.dataset.cat===category)
+  );
+  renderHome();
+ };
+});
+
+function resetForm(){
+ editingId=null;
+ document.getElementById('formTitle').textContent='إضافة قناة';
+ document.getElementById('channelName').value='';
+ document.getElementById('channelUrl').value='';
+ document.getElementById('channelSchedule').value='';
+ document.getElementById('channelCategory').value='bein';
+ document.getElementById('cancelEdit').hidden=true;
+}
+
+function editChannel(id){
+ const c=channels.find(x=>x.id===id);
+ if(!c)return;
+
+ editingId=id;
+ document.getElementById('formTitle').textContent='تعديل القناة';
+ document.getElementById('channelName').value=c.name;
+ document.getElementById('channelCategory').value=c.category;
+ document.getElementById('channelUrl').value=c.url||'';
+ document.getElementById('channelSchedule').value=c.schedule||'';
+ document.getElementById('cancelEdit').hidden=false;
+
+ page('settingsPage');
+ document.getElementById('channelName').scrollIntoView({
+  behavior:'smooth',block:'center'
+ });
+}
+
+function validUrl(v){
+ if(!v)return '';
+ try{
+  const u=new URL(v);
+  return ['http:','https:'].includes(u.protocol)?u.href:'';
+ }catch{return ''}
+}
+
+document.getElementById('saveChannel').onclick=()=>{
+ const name=document.getElementById('channelName').value.trim();
+ if(!name){alert('اكتب اسم القناة');return}
+
+ const url=document.getElementById('channelUrl').value.trim();
+ const schedule=document.getElementById('channelSchedule').value.trim();
+
+ if(url&&!validUrl(url)){
+  alert('رابط البث يجب أن يبدأ بـ https:// أو http://');return;
+ }
+ if(schedule&&!validUrl(schedule)){
+  alert('رابط الجدول غير صحيح');return;
+ }
+
+ const obj={
+  id:editingId||('c'+Date.now()),
+  name,
+  category:document.getElementById('channelCategory').value,
+  url:validUrl(url),
+  schedule:validUrl(schedule),
+  favorite:channels.find(c=>c.id===editingId)?.favorite||false
+ };
+
+ if(editingId){
+  channels=channels.map(c=>c.id===editingId?obj:c);
+ }else{
+  channels.push(obj);
+ }
+
+ save();resetForm();renderAll();
+ alert('تم حفظ القناة');
+};
+
 document.getElementById('cancelEdit').onclick=resetForm;
-function openPlayer(id){const c=channels.find(x=>x.id===id);if(!c)return;document.getElementById('playerTitle').textContent=c.name;document.getElementById('playerMessage').textContent=c.url?'':'لا يوجد رابط بث لهذه القناة. أضف رابطاً تملك حق استخدامه من الإعدادات.';const v=document.getElementById('video');v.pause();v.removeAttribute('src');v.load();if(c.url){v.src=c.url;v.play().catch(()=>{})}document.getElementById('player').classList.add('open')}
-function closePlayer(){const v=document.getElementById('video');v.pause();v.removeAttribute('src');v.load();document.getElementById('player').classList.remove('open')}
-document.getElementById('closePlayer').onclick=closePlayer;document.getElementById('player').onclick=e=>{if(e.target.id==='player')closePlayer()};
-document.getElementById('exportData').onclick=()=>{const blob=new Blob([JSON.stringify({app:'ABO FAHAD TV',version:1,channels},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='abo-fahad-tv-backup.json';a.click();URL.revokeObjectURL(a.href)};
-document.getElementById('importButton').onclick=()=>document.getElementById('importFile').click();
-document.getElementById('importFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text());const list=Array.isArray(data)?data:data.channels;if(!Array.isArray(list))throw Error();if(!confirm('استيراد القنوات؟ سيتم دمجها مع القنوات الحالية مع تحديث القنوات ذات المعرف نفسه.'))return;const map=new Map(channels.map(c=>[c.id,c]));list.forEach(c=>{if(c&&typeof c.name==='string'&&c.name.trim()){const id=String(c.id||('i'+Date.now()+Math.random()));map.set(id,{id,name:c.name.trim(),category:['bein','thamanyah','other','news'].includes(c.category)?c.category:'other',url:validUrl(c.url||''),schedule:validUrl(c.schedule||''),favorite:!!c.favorite})}});channels=[...map.values()];save();renderAll();alert('تم الاستيراد')}catch{alert('ملف النسخة الاحتياطية غير صالح')}e.target.value=''};
+
+function openPlayer(id){
+ const c=channels.find(x=>x.id===id);
+ if(!c)return;
+
+ document.getElementById('playerTitle').textContent=c.name;
+ document.getElementById('playerMessage').textContent=c.url
+  ?''
+  :'لا يوجد رابط بث لهذه القناة. أضف رابطاً تملك حق استخدامه من الإعدادات.';
+
+ const v=document.getElementById('video');
+ v.pause();
+ v.removeAttribute('src');
+ v.load();
+
+ if(c.url){
+  v.src=c.url;
+  v.play().catch(()=>{});
+ }
+
+ document.getElementById('player').classList.add('open');
+}
+
+function closePlayer(){
+ const v=document.getElementById('video');
+ v.pause();
+ v.removeAttribute('src');
+ v.load();
+ document.getElementById('player').classList.remove('open');
+}
+
+document.getElementById('closePlayer').onclick=closePlayer;
+document.getElementById('player').onclick=e=>{
+ if(e.target.id==='player')closePlayer();
+};
+
+document.getElementById('exportData').onclick=()=>{
+ const blob=new Blob([
+  JSON.stringify({app:'ABO FAHAD TV',version:1,channels},null,2)
+ ],{type:'application/json'});
+
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement('a');
+ a.href=url;
+ a.download='abo-fahad-tv-backup.json';
+ a.click();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+
+document.getElementById('importButton').onclick=()=>{
+ document.getElementById('importFile').click();
+};
+
+document.getElementById('importFile').onchange=async e=>{
+ const f=e.target.files[0];
+ if(!f)return;
+
+ try{
+  const data=JSON.parse(await f.text());
+  const list=Array.isArray(data)?data:data.channels;
+  if(!Array.isArray(list))throw Error();
+
+  if(!confirm('استيراد القنوات؟ سيتم دمجها مع القنوات الحالية مع تحديث القنوات ذات المعرف نفسه.'))return;
+
+  const map=new Map(channels.map(c=>[c.id,c]));
+
+  list.forEach(c=>{
+   if(c&&typeof c.name==='string'&&c.name.trim()){
+    const id=String(c.id||('i'+Date.now()+Math.random()));
+    map.set(id,{
+     id,
+     name:c.name.trim(),
+     category:['bein','thamanyah','other','news'].includes(c.category)?c.category:'other',
+     url:validUrl(c.url||''),
+     schedule:validUrl(c.schedule||''),
+     favorite:!!c.favorite
+    });
+   }
+  });
+
+  channels=[...map.values()];
+  save();renderAll();
+  alert('تم الاستيراد');
+ }catch{
+  alert('ملف النسخة الاحتياطية غير صالح');
+ }
+ e.target.value='';
+};
+
 renderAll();
 </script>
-</body></html>
+</body>
+</html>
