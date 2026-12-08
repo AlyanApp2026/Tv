@@ -18,18 +18,12 @@
 
 <style>
 :root{
- --gold:#e8c45d;
- --gold2:#b88b2c;
- --bg:#050505;
- --panel:#111;
- --panel2:#191919;
- --muted:#aaa;
- --line:#302719;
+ --gold:#e8c45d;--gold2:#b88b2c;--bg:#050505;
+ --panel:#111;--panel2:#191919;--muted:#aaa;--line:#302719;
 }
 *{box-sizing:border-box}
 html,body{
- margin:0;min-height:100%;
- background:var(--bg);color:#fff;
+ margin:0;min-height:100%;background:var(--bg);color:#fff;
  font-family:Arial,Tahoma,sans-serif;
 }
 body{padding-bottom:90px}
@@ -76,18 +70,15 @@ button{cursor:pointer}
  border-bottom:1px solid var(--line);padding-bottom:11px;margin-bottom:13px;
 }
 .section-head .name{color:var(--gold);font-size:17px;font-weight:bold}
-.more{
- background:none;border:0;color:var(--gold);
- font-size:13px;padding:5px;
-}
+.more{background:none;border:0;color:var(--gold);font-size:13px;padding:5px}
 .channel-grid{
  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;
 }
 .channel{
- position:relative;min-height:95px;border-radius:13px;
+ position:relative;min-height:115px;border-radius:13px;
  border:1px solid #493a20;
  background:linear-gradient(145deg,#202020,#0d0d0d);
- color:#fff;padding:13px 6px;
+ color:#fff;padding:12px 6px;
  display:flex;flex-direction:column;align-items:center;
  justify-content:center;gap:8px;
 }
@@ -96,16 +87,21 @@ button{cursor:pointer}
  color:#f1d27d;font-weight:bold;font-size:14px;
  text-align:center;line-height:1.5;
 }
-.num{
- font-size:12px;color:#ddd;
+.channel-logo{
+ width:66px;height:66px;object-fit:contain;
+ background:#fff;border-radius:10px;padding:4px;
 }
+.num{font-size:12px;color:#ddd}
 .num.gold{color:var(--gold)}
 .news-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .news-card{
  background:var(--panel2);border:1px solid var(--line);
- color:white;border-radius:12px;padding:15px;
- display:flex;flex-direction:column;gap:9px;text-align:right;
+ color:white;border-radius:12px;padding:13px;
+ display:flex;align-items:center;gap:10px;text-align:right;
+ min-height:85px;
 }
+.news-card .channel-logo{width:48px;height:48px;flex-shrink:0}
+.news-card b{color:var(--gold);display:block;margin-bottom:5px}
 .small{font-size:12px;color:var(--muted);line-height:1.7}
 .empty{
  color:var(--muted);text-align:center;padding:25px 10px;
@@ -127,34 +123,42 @@ input,select{
 .form-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
 .btn{
  background:linear-gradient(135deg,var(--gold),var(--gold2));
- color:#111;border:0;border-radius:9px;
- padding:11px 17px;font-weight:bold;
+ color:#111;border:0;border-radius:9px;padding:11px 17px;font-weight:bold;
 }
-.btn.secondary{
- background:#242424;color:var(--gold);
- border:1px solid #514124;
-}
+.btn.secondary{background:#242424;color:var(--gold);border:1px solid #514124}
 #manageList .card{margin:10px 0;padding:13px}
 #manageList .form-actions{margin-top:10px}
 #manageList .btn{padding:9px 12px;font-size:12px}
+.manage-row{display:flex;align-items:center;gap:10px}
+.manage-logo{
+ width:48px;height:48px;object-fit:contain;background:#fff;
+ border-radius:8px;padding:3px;flex-shrink:0;
+}
+.logo-preview{
+ width:105px;height:105px;object-fit:contain;background:#fff;
+ border:1px solid var(--gold);border-radius:12px;padding:5px;
+ margin-top:12px;
+}
+.logo-upload{
+ height:auto;min-height:45px;padding:10px;
+ border:1px dashed #8b7138;background:#080808;
+}
+.remove-logo{margin-top:9px}
 .bottom-nav{
  position:fixed;bottom:0;left:0;right:0;z-index:50;
  display:flex;justify-content:space-around;align-items:center;
- background:rgba(10,10,10,.97);
- border-top:1px solid #493a20;
+ background:rgba(10,10,10,.97);border-top:1px solid #493a20;
  padding:9px 3px calc(9px + env(safe-area-inset-bottom));
 }
 .nav-item{
  flex:1;display:flex;flex-direction:column;align-items:center;
- gap:4px;background:none;border:0;color:#888;
- font-size:11px;padding:3px 0;
+ gap:4px;background:none;border:0;color:#888;font-size:11px;padding:3px 0;
 }
 .nav-item .ico{font-size:21px;line-height:24px}
 .nav-item.active{color:var(--gold)}
 .player{
  display:none;position:fixed;inset:0;z-index:100;
- background:rgba(0,0,0,.94);align-items:center;justify-content:center;
- padding:15px;
+ background:rgba(0,0,0,.94);align-items:center;justify-content:center;padding:15px;
 }
 .player.open{display:flex}
 .player-box{
@@ -187,7 +191,7 @@ a{color:var(--gold)}
 
 <main id="homePage" class="page active" style="padding:0">
  <div class="search-wrap" style="padding:14px 15px">
-  <input class="search" id="search" placeholder="⌕  البحث عن قناة..." autocomplete="off">
+  <input class="search" id="search" placeholder="⌕ البحث عن قناة..." autocomplete="off">
  </div>
 
  <div class="categories" id="categories" style="padding-right:15px;padding-left:15px">
@@ -249,6 +253,7 @@ a{color:var(--gold)}
 
  <div class="card">
   <h3 id="formTitle">إضافة قناة</h3>
+
   <label>اسم القناة</label>
   <input id="channelName" placeholder="مثال: beIN SPORTS 1">
 
@@ -259,6 +264,14 @@ a{color:var(--gold)}
    <option value="other">رياضة أخرى</option>
    <option value="news">أخبار</option>
   </select>
+
+  <label>شعار القناة</label>
+  <input id="channelLogo" class="logo-upload" type="file" accept="image/png,image/jpeg,image/webp">
+  <p class="small">اختر صورة شعار القناة من الصور أو الملفات. الحد الأقصى 5 ميجابايت.</p>
+  <img id="logoPreview" class="logo-preview" alt="معاينة الشعار" hidden>
+  <div>
+   <button type="button" class="btn secondary remove-logo" id="removeLogo" hidden>إزالة الشعار</button>
+  </div>
 
   <label>رابط البث (اختياري)</label>
   <input id="channelUrl" type="url" placeholder="https://...m3u8">
@@ -322,7 +335,7 @@ const defaults=[
  ['رياضة أخرى 2','other','']
 ].map((x,i)=>({
  id:'d'+i,name:x[0],category:x[1],url:x[2],
- schedule:'',favorite:false,lockedDefault:true
+ schedule:'',favorite:false,lockedDefault:true,logo:''
 }));
 
 function load(){
@@ -335,6 +348,7 @@ function load(){
 }
 
 let channels=load(),editingId=null,category='all';
+let selectedLogo='';
 
 function save(){
  localStorage.setItem(STORE,JSON.stringify(channels));
@@ -357,12 +371,16 @@ function tile(c){
  let label=esc(c.name).replace(/beIN SPORTS/g,'beIN<br>SPORTS');
  return `
  <button class="channel" data-play="${esc(c.id)}">
-  <span class="fallback">${label}</span>
+  ${c.logo
+   ?`<img class="channel-logo" src="${c.logo}" alt="${esc(c.name)}">`
+   :`<span class="fallback">${label}</span>`
+  }
   ${c.category==='bein'
    ?`<span class="num">${esc(c.name.match(/NEWS/i)?'NEWS':(c.name.match(/\d+/)||[''])[0])}</span>`
    :c.category==='thamanyah'
    ?`<span class="num gold">${esc(c.name.match(/4K/i)?'4K':(c.name.match(/\d+/)||[''])[0])}</span>`
-   :''}
+   :''
+  }
  </button>`;
 }
 
@@ -397,8 +415,8 @@ function renderHome(){
  document.getElementById('newsList').innerHTML=
   news.map(c=>`
    <button class="news-card" data-play="${esc(c.id)}">
-    <b>${esc(c.name)}</b>
-    <span class="small">اضغط للتشغيل</span>
+    ${c.logo?`<img class="channel-logo" src="${c.logo}" alt="">`:''}
+    <span><b>${esc(c.name)}</b><span class="small">اضغط للتشغيل</span></span>
    </button>`
   ).join('')||'<div class="empty">لا توجد قنوات أخبار</div>';
 
@@ -417,10 +435,16 @@ function renderFavorites(){
 function renderManage(){
  document.getElementById('manageList').innerHTML=channels.map(c=>`
   <div class="card">
-   <b>${esc(c.name)}</b>
-   <div class="small">
-    ${labels[c.category]||c.category} ·
-    ${c.url?'رابط بث مضاف':'لا يوجد رابط بث'}
+   <div class="manage-row">
+    ${c.logo?`<img class="manage-logo" src="${c.logo}" alt="">`:''}
+    <div>
+     <b>${esc(c.name)}</b>
+     <div class="small">
+      ${labels[c.category]||c.category} ·
+      ${c.url?'رابط بث مضاف':'لا يوجد رابط بث'} ·
+      ${c.logo?'شعار مضاف':'لا يوجد شعار'}
+     </div>
+    </div>
    </div>
    <div class="form-actions">
     <button class="btn secondary" data-edit="${esc(c.id)}">تعديل</button>
@@ -524,6 +548,75 @@ document.querySelectorAll('[data-banner]').forEach(a=>{
  };
 });
 
+const logoInput=document.getElementById('channelLogo');
+const logoPreview=document.getElementById('logoPreview');
+const removeLogo=document.getElementById('removeLogo');
+
+function showLogoPreview(src){
+ selectedLogo=src||'';
+ logoPreview.hidden=!selectedLogo;
+ removeLogo.hidden=!selectedLogo;
+
+ if(selectedLogo){
+  logoPreview.src=selectedLogo;
+ }else{
+  logoPreview.removeAttribute('src');
+ }
+}
+
+logoInput.addEventListener('change',()=>{
+ const file=logoInput.files[0];
+ if(!file)return;
+
+ if(!['image/png','image/jpeg','image/webp'].includes(file.type)){
+  alert('اختر صورة PNG أو JPG أو WEBP');
+  logoInput.value='';
+  return;
+ }
+
+ if(file.size>5*1024*1024){
+  alert('حجم الصورة أكبر من 5 ميجابايت');
+  logoInput.value='';
+  return;
+ }
+
+ const reader=new FileReader();
+
+ reader.onload=()=>{
+  const img=new Image();
+
+  img.onload=()=>{
+   const canvas=document.createElement('canvas');
+   const maxSize=320;
+   let w=img.width,h=img.height;
+   const scale=Math.min(1,maxSize/Math.max(w,h));
+   w=Math.round(w*scale);
+   h=Math.round(h*scale);
+
+   canvas.width=w;
+   canvas.height=h;
+
+   const ctx=canvas.getContext('2d');
+   ctx.fillStyle='#ffffff';
+   ctx.fillRect(0,0,w,h);
+   ctx.drawImage(img,0,0,w,h);
+
+   showLogoPreview(canvas.toDataURL('image/jpeg',0.78));
+  };
+
+  img.onerror=()=>alert('تعذر قراءة الصورة');
+  img.src=reader.result;
+ };
+
+ reader.onerror=()=>alert('تعذرت قراءة الملف');
+ reader.readAsDataURL(file);
+});
+
+removeLogo.onclick=()=>{
+ showLogoPreview('');
+ logoInput.value='';
+};
+
 function resetForm(){
  editingId=null;
  document.getElementById('formTitle').textContent='إضافة قناة';
@@ -532,6 +625,8 @@ function resetForm(){
  document.getElementById('channelSchedule').value='';
  document.getElementById('channelCategory').value='bein';
  document.getElementById('cancelEdit').hidden=true;
+ logoInput.value='';
+ showLogoPreview('');
 }
 
 function editChannel(id){
@@ -544,6 +639,8 @@ function editChannel(id){
  document.getElementById('channelCategory').value=c.category;
  document.getElementById('channelUrl').value=c.url||'';
  document.getElementById('channelSchedule').value=c.schedule||'';
+ logoInput.value='';
+ showLogoPreview(c.logo||'');
  document.getElementById('cancelEdit').hidden=false;
 
  page('settingsPage');
@@ -574,14 +671,19 @@ document.getElementById('saveChannel').onclick=()=>{
   alert('رابط الجدول غير صحيح');return;
  }
 
+ const old=channels.find(c=>c.id===editingId);
+
  const obj={
   id:editingId||('c'+Date.now()),
   name,
   category:document.getElementById('channelCategory').value,
   url:validUrl(url),
   schedule:validUrl(schedule),
-  favorite:channels.find(c=>c.id===editingId)?.favorite||false
+  favorite:old?.favorite||false,
+  logo:selectedLogo
  };
+
+ const previous=channels.slice();
 
  if(editingId){
   channels=channels.map(c=>c.id===editingId?obj:c);
@@ -589,8 +691,15 @@ document.getElementById('saveChannel').onclick=()=>{
   channels.push(obj);
  }
 
- save();resetForm();renderAll();
- alert('تم حفظ القناة');
+ try{
+  save();
+  resetForm();
+  renderAll();
+  alert('تم حفظ القناة وشعارها بنجاح');
+ }catch(error){
+  channels=previous;
+  alert('تعذر الحفظ. مساحة التخزين المحلية قد تكون ممتلئة. جرّب صورة أصغر.');
+ }
 };
 
 document.getElementById('cancelEdit').onclick=resetForm;
@@ -631,16 +740,20 @@ document.getElementById('player').onclick=e=>{
 };
 
 document.getElementById('exportData').onclick=()=>{
- const blob=new Blob([
-  JSON.stringify({app:'ABO FAHAD TV',version:1,channels},null,2)
- ],{type:'application/json'});
+ try{
+  const blob=new Blob([
+   JSON.stringify({app:'ABO FAHAD TV',version:2,channels},null,2)
+  ],{type:'application/json'});
 
- const url=URL.createObjectURL(blob);
- const a=document.createElement('a');
- a.href=url;
- a.download='abo-fahad-tv-backup.json';
- a.click();
- setTimeout(()=>URL.revokeObjectURL(url),1000);
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;
+  a.download='abo-fahad-tv-backup.json';
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1500);
+ }catch{
+  alert('تعذر إنشاء النسخة الاحتياطية');
+ }
 };
 
 document.getElementById('importButton').onclick=()=>{
@@ -656,7 +769,7 @@ document.getElementById('importFile').onchange=async e=>{
   const list=Array.isArray(data)?data:data.channels;
   if(!Array.isArray(list))throw Error();
 
-  if(!confirm('استيراد القنوات؟ سيتم دمجها مع القنوات الحالية مع تحديث القنوات ذات المعرف نفسه.'))return;
+  if(!confirm('استيراد القنوات؟ سيتم دمجها مع القنوات الحالية وتحديث القنوات ذات المعرف نفسه.'))return;
 
   const map=new Map(channels.map(c=>[c.id,c]));
 
@@ -669,16 +782,26 @@ document.getElementById('importFile').onchange=async e=>{
      category:['bein','thamanyah','other','news'].includes(c.category)?c.category:'other',
      url:validUrl(c.url||''),
      schedule:validUrl(c.schedule||''),
-     favorite:!!c.favorite
+     favorite:!!c.favorite,
+     logo:typeof c.logo==='string'&&c.logo.startsWith('data:image/')?c.logo:''
     });
    }
   });
 
+  const previous=channels;
   channels=[...map.values()];
-  save();renderAll();
-  alert('تم الاستيراد');
+
+  try{
+   save();
+  }catch(error){
+   channels=previous;
+   throw error;
+  }
+
+  renderAll();
+  alert('تم استيراد القنوات وشعاراتها بنجاح');
  }catch{
-  alert('ملف النسخة الاحتياطية غير صالح');
+  alert('تعذر الاستيراد. تحقق من الملف أو مساحة التخزين.');
  }
  e.target.value='';
 };
