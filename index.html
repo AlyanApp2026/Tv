@@ -68,7 +68,19 @@ function validLogo(s){return typeof s==='string'&&/^data:image\/(png|jpeg|webp);
 function validUrl(v){if(!v)return '';try{const u=new URL(v);return ['http:','https:'].includes(u.protocol)?u.href:'';}catch{return '';}}
 const labels={bein:'قنوات beIN SPORTS',thamanyah:'قنوات THAMANYAH',other:'رياضة أخرى',news:'قنوات الأخبار'};
 function logoHTML(c,cls='channel-logo'){return c.logo?`<img class="${cls}" src="${esc(c.logo)}" alt="${esc(c.name)}" loading="lazy" onerror="this.hidden=true">`:'';}
-function tile(c){const label=esc(c.name).replace(/beIN SPORTS/g,'beIN<br>SPORTS');return `<button class="channel" data-play="${esc(c.id)}">${c.logo?logoHTML(c):`<span class="fallback">${label}</span>`}${c.category==='bein'?`<span class="num">${esc(/NEWS/i.test(c.name)?'NEWS':(c.name.match(/\d+/)||[''])[0])}</span>`:c.category==='thamanyah'?`<span class="num gold">${esc(/4K/i.test(c.name)?'4K':(c.name.match(/\d+/)||[''])[0])}</span>`:''}</button>`;}
+function tile(c){
+ const label=esc(c.name).replace(/beIN SPORTS/g,'beIN<br>SPORTS');
+ const logo=c.logo?logoHTML(c):`<span class="fallback">${label}</span>`;
+ const otherName=(c.category==='other'&&c.logo)
+  ? `<span class="num gold">${esc(c.name)}</span>`
+  : '';
+ const channelNumber=c.category==='bein'
+  ? `<span class="num">${esc(/NEWS/i.test(c.name)?'NEWS':(c.name.match(/\d+/)||[''])[0])}</span>`
+  : c.category==='thamanyah'
+   ? `<span class="num gold">${esc(/4K/i.test(c.name)?'4K':(c.name.match(/\d+/)||[''])[0])}</span>`
+   : '';
+ return `<button class="channel" data-play="${esc(c.id)}">${logo}${otherName}${channelNumber}</button>`;
+}
 function renderHome(){const q=document.getElementById('search').value.trim().toLowerCase();const cats=category==='all'?['bein','thamanyah','other']:category==='news'?[]:[category];let out='';cats.forEach(cat=>{const list=channels.filter(c=>c.category===cat&&c.name.toLowerCase().includes(q));if(list.length)out+=`<section class="section"><div class="section-head"><span class="name">${labels[cat]}</span><button class="more" data-filter="${cat}">المزيد ←</button></div><div class="channel-grid">${list.map(tile).join('')}</div></section>`;});document.getElementById('channelSections').innerHTML=out||'<div class="empty">لا توجد قنوات مطابقة</div>';const news=channels.filter(c=>c.category==='news'&&c.name.toLowerCase().includes(q));document.getElementById('newsList').innerHTML=news.map(c=>`<button class="news-card" data-play="${esc(c.id)}">${logoHTML(c)}<span><b>${esc(c.name)}</b><span class="small">اضغط للتشغيل</span></span></button>`).join('')||'<div class="empty">لا توجد قنوات أخبار</div>';document.getElementById('newsSection').style.display=(category==='all'||category==='news')?'block':'none';}
 function renderFavorites(){const list=channels.filter(c=>c.favorite);document.getElementById('favoritesList').innerHTML=list.length?`<div class="channel-grid">${list.map(tile).join('')}</div>`:'<div class="empty">لم تضف قنوات للمفضلة بعد</div>';}
 function renderManage(){document.getElementById('manageList').innerHTML=channels.map(c=>`<div class="card"><div class="manage-row">${logoHTML(c,'manage-logo')}<div><b>${esc(c.name)}</b><div class="small">${labels[c.category]||c.category} · ${c.url?'رابط بث مضاف':'لا يوجد رابط بث'} · ${c.logo?'شعار مضاف':'لا يوجد شعار'}</div></div></div><div class="form-actions"><button class="btn secondary" data-edit="${esc(c.id)}">تعديل</button><button class="btn secondary" data-delete="${esc(c.id)}">حذف</button><button class="btn secondary" data-fav="${esc(c.id)}">${c.favorite?'إزالة من المفضلة':'إضافة للمفضلة'}</button></div></div>`).join('')||'<div class="empty">لا توجد قنوات</div>';}
