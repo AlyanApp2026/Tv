@@ -31,31 +31,16 @@ button,input,select{font:inherit}
 button{cursor:pointer}
 .app{width:100%;max-width:850px;margin:auto;padding-bottom:20px}
 
-/* الهيدر: إخفاء شريط الحالة المطبوع داخل الصورة */
 .brand-wrap{
- position:relative;
- width:100%;
- overflow:hidden;
- background:#050505;
+ position:relative;width:100%;overflow:hidden;background:#050505;
 }
 .brand-wrap::before{
- content:"";
- position:absolute;
- top:0;
- left:0;
- right:0;
- height:34px;
- background:#050505;
- z-index:2;
- pointer-events:none;
+ content:"";position:absolute;top:0;left:0;right:0;
+ height:34px;background:#050505;z-index:2;pointer-events:none;
 }
 .brand{
- display:block;
- width:100%;
- height:auto;
- max-height:190px;
- object-fit:contain;
- background:#050505;
+ display:block;width:100%;height:auto;max-height:190px;
+ object-fit:contain;background:#050505;
 }
 
 .page{display:none;padding:15px}
@@ -84,7 +69,9 @@ button{cursor:pointer}
  display:block;margin:12px 0;border-radius:13px;
  overflow:hidden;border:1px solid #493a1e;
 }
-.banner img{display:block;width:100%;height:auto;min-height:75px;object-fit:cover}
+.banner img{
+ display:block;width:100%;height:auto;min-height:75px;object-fit:cover
+}
 .dots{display:flex;justify-content:center;gap:7px;padding:2px}
 .dot{width:6px;height:6px;background:#65542d;border-radius:50%}
 .dot:first-child{background:var(--gold)}
@@ -100,17 +87,15 @@ button{cursor:pointer}
 }
 .channel{
  position:relative;min-height:125px;border-radius:13px;
- border:1px solid #493a20;
- background:linear-gradient(145deg,#202020,#0d0d0d);
- color:#fff;padding:10px 6px;
- display:flex;flex-direction:column;align-items:center;
- justify-content:center;gap:7px;
+ border:1px solid #493a20;background:linear-gradient(145deg,#202020,#0d0d0d);
+ color:#fff;padding:10px 6px;display:flex;flex-direction:column;
+ align-items:center;justify-content:center;gap:7px;
 }
 .channel:active{transform:scale(.98)}
 .channel-logo{
  display:block;width:100px;height:68px;max-width:90%;
- object-fit:contain;object-position:center;
- background:#fff;border-radius:9px;padding:2px;flex-shrink:0;
+ object-fit:contain;object-position:center;background:#fff;
+ border-radius:9px;padding:2px;flex-shrink:0;
 }
 .fallback{
  color:#f1d27d;font-weight:bold;font-size:14px;
@@ -120,13 +105,11 @@ button{cursor:pointer}
 .num.gold{color:var(--gold)}
 .news-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .news-card{
- background:var(--panel2);border:1px solid var(--line);
- color:white;border-radius:12px;padding:13px;
- display:flex;align-items:center;gap:10px;text-align:right;min-height:85px;
+ background:var(--panel2);border:1px solid var(--line);color:white;
+ border-radius:12px;padding:13px;display:flex;align-items:center;
+ gap:10px;text-align:right;min-height:85px;
 }
-.news-card .channel-logo{
- width:65px;height:52px;max-width:65px;flex-shrink:0;
-}
+.news-card .channel-logo{width:65px;height:52px;max-width:65px;flex-shrink:0}
 .news-card b{color:var(--gold);display:block;margin-bottom:5px}
 .small{font-size:12px;color:var(--muted);line-height:1.7}
 .empty{
@@ -142,9 +125,8 @@ button{cursor:pointer}
 .card p{line-height:1.8;color:#ddd}
 label{display:block;color:#ddd;font-size:13px;margin:13px 0 7px}
 input,select{
- width:100%;height:45px;padding:0 12px;
- background:#080808;color:#fff;border:1px solid #393027;
- border-radius:9px;outline:none;
+ width:100%;height:45px;padding:0 12px;background:#080808;
+ color:#fff;border:1px solid #393027;border-radius:9px;outline:none;
 }
 .form-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
 .btn{
@@ -158,14 +140,13 @@ input,select{
 .manage-row{display:flex;align-items:center;gap:10px}
 .manage-logo{
  width:75px;height:55px;max-width:75px;object-fit:contain;
- object-position:center;background:#fff;
- border-radius:8px;padding:2px;flex-shrink:0;
+ object-position:center;background:#fff;border-radius:8px;padding:2px;
+ flex-shrink:0;
 }
 .logo-preview{
  display:block;width:180px;height:105px;max-width:100%;
  object-fit:contain;object-position:center;background:#fff;
- border:1px solid var(--gold);border-radius:12px;
- padding:3px;margin-top:12px;
+ border:1px solid var(--gold);border-radius:12px;padding:3px;margin-top:12px;
 }
 .logo-upload{
  height:auto;min-height:45px;padding:10px;
@@ -179,11 +160,12 @@ input,select{
  padding:9px 3px calc(9px + env(safe-area-inset-bottom));
 }
 .nav-item{
- flex:1;display:flex;flex-direction:column;align-items:center;
- gap:4px;background:none;border:0;color:#888;font-size:11px;padding:3px 0;
+ flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;
+ background:none;border:0;color:#888;font-size:11px;padding:3px 0;
 }
 .nav-item .ico{font-size:21px;line-height:24px}
 .nav-item.active{color:var(--gold)}
+
 .player{
  display:none;position:fixed;inset:0;z-index:100;
  background:rgba(0,0,0,.94);align-items:center;justify-content:center;padding:15px;
@@ -195,20 +177,33 @@ input,select{
 }
 .player-top{
  display:flex;justify-content:space-between;align-items:center;
- color:var(--gold);margin-bottom:12px;
+ gap:8px;color:var(--gold);margin-bottom:12px;
 }
-.close{
+.player-actions{display:flex;align-items:center;gap:7px}
+.close,.pip-button{
  background:#292929;color:#fff;border:1px solid #59451e;
- padding:8px 12px;border-radius:8px;
+ padding:8px 12px;border-radius:8px;white-space:nowrap;
 }
-video{width:100%;max-height:65vh;background:#000;border-radius:9px}
+.pip-button{
+ background:linear-gradient(135deg,var(--gold),var(--gold2));
+ color:#111;border-color:var(--gold);font-weight:bold;
+}
+.pip-button:disabled{opacity:.45;cursor:not-allowed}
+video{
+ width:100%;max-height:65vh;background:#000;border-radius:9px;
+}
 a{color:var(--gold)}
 [hidden]{display:none!important}
+
 @media(max-width:380px){
  .channel-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
  .channel-logo{width:105px;height:68px}
  .nav-item{font-size:10px}
  .nav-item .ico{font-size:19px}
+ .player{padding:8px}
+ .player-box{padding:10px}
+ .player-top{flex-wrap:wrap}
+ .close,.pip-button{padding:8px 9px;font-size:12px}
 }
 </style>
 </head>
@@ -216,7 +211,6 @@ a{color:var(--gold)}
 <body>
 <div class="app">
 
-<!-- الهيدر المعدل -->
 <div class="brand-wrap">
  <img class="brand" src="assets/header-brand.jpg" alt="ABO FAHAD TV">
 </div>
@@ -339,9 +333,12 @@ a{color:var(--gold)}
  <div class="player-box">
   <div class="player-top">
    <b id="playerTitle">تشغيل القناة</b>
-   <button class="close" id="closePlayer">إغلاق ✕</button>
+   <div class="player-actions">
+    <button class="pip-button" id="pipButton" type="button">▣ صورة داخل صورة</button>
+    <button class="close" id="closePlayer" type="button">إغلاق ✕</button>
+   </div>
   </div>
-  <video id="video" controls playsinline></video>
+  <video id="video" controls playsinline webkit-playsinline></video>
   <p class="small" id="playerMessage"></p>
  </div>
 </div>
@@ -786,43 +783,152 @@ document.getElementById('saveChannel').onclick=()=>{
  }
 };
 
+/* زر إلغاء تعديل القناة */
 document.getElementById('cancelEdit').onclick=resetForm;
+
+/* =========================================
+   تشغيل الفيديو وميزة صورة داخل صورة PiP
+   ========================================= */
+
+const video=document.getElementById('video');
+const pipButton=document.getElementById('pipButton');
+const playerMessage=document.getElementById('playerMessage');
+
+function supportsPiP(){
+ return !!(
+  document.pictureInPictureEnabled &&
+  video.requestPictureInPicture
+ ) || !!(
+  video.webkitSupportsPresentationMode &&
+  video.webkitSetPresentationMode
+ );
+}
+
+function updatePiPButton(){
+ const supported=supportsPiP();
+ pipButton.disabled=!supported;
+ pipButton.textContent=supported
+  ?'▣ صورة داخل صورة'
+  :'غير مدعومة';
+}
+
+async function enterPictureInPicture(){
+ playerMessage.textContent='';
+
+ if(!supportsPiP()){
+  playerMessage.textContent=
+   'ميزة صورة داخل صورة غير مدعومة في هذا المتصفح أو على هذا الجهاز.';
+  return;
+ }
+
+ if(video.readyState===0){
+  playerMessage.textContent='انتظر حتى يبدأ تحميل الفيديو ثم حاول مرة أخرى.';
+  return;
+ }
+
+ try{
+  /* دعم Picture-in-Picture القياسي */
+  if(document.pictureInPictureEnabled &&
+     video.requestPictureInPicture){
+   if(document.pictureInPictureElement===video){
+    await document.exitPictureInPicture();
+   }else{
+    await video.requestPictureInPicture();
+   }
+   return;
+  }
+
+  /* دعم Safari وWebKit على أجهزة Apple */
+  if(video.webkitSupportsPresentationMode &&
+     video.webkitSetPresentationMode){
+   const currentMode=video.webkitPresentationMode;
+
+   if(currentMode==='picture-in-picture'){
+    video.webkitSetPresentationMode('inline');
+   }else{
+    video.webkitSetPresentationMode('picture-in-picture');
+   }
+   return;
+  }
+
+ }catch(error){
+  playerMessage.textContent=
+   'تعذر تشغيل صورة داخل صورة. تأكد من بدء تشغيل الفيديو ثم أعد المحاولة.';
+ }
+}
+
+pipButton.addEventListener('click',enterPictureInPicture);
+
+video.addEventListener('enterpictureinpicture',()=>{
+ pipButton.textContent='العودة للمشغل';
+});
+
+video.addEventListener('leavepictureinpicture',()=>{
+ pipButton.textContent='▣ صورة داخل صورة';
+});
+
+video.addEventListener('webkitpresentationmodechanged',()=>{
+ if(video.webkitPresentationMode==='picture-in-picture'){
+  pipButton.textContent='العودة للمشغل';
+ }else{
+  pipButton.textContent='▣ صورة داخل صورة';
+ }
+});
 
 function openPlayer(id){
  const c=channels.find(x=>x.id===id);
  if(!c)return;
 
  document.getElementById('playerTitle').textContent=c.name;
- document.getElementById('playerMessage').textContent=c.url
+ playerMessage.textContent=c.url
   ?''
   :'لا يوجد رابط بث لهذه القناة. أضف رابطاً تملك حق استخدامه من الإعدادات.';
 
- const v=document.getElementById('video');
- v.pause();
- v.removeAttribute('src');
- v.load();
-
- if(c.url){
-  v.src=c.url;
-  v.play().catch(()=>{});
- }
+ video.pause();
+ video.removeAttribute('src');
+ video.load();
 
  document.getElementById('player').classList.add('open');
+ updatePiPButton();
+
+ if(c.url){
+  video.src=c.url;
+  video.play().catch(()=>{
+   playerMessage.textContent=
+    'اضغط زر التشغيل داخل الفيديو لبدء المشاهدة.';
+  });
+ }
 }
 
-function closePlayer(){
- const v=document.getElementById('video');
- v.pause();
- v.removeAttribute('src');
- v.load();
+async function closePlayer(){
+ try{
+  if(document.pictureInPictureElement===video &&
+     document.exitPictureInPicture){
+   await document.exitPictureInPicture();
+  }
+
+  if(video.webkitPresentationMode==='picture-in-picture' &&
+     video.webkitSetPresentationMode){
+   video.webkitSetPresentationMode('inline');
+  }
+ }catch(error){
+  /* متابعة الإغلاق حتى لو تعذر الخروج من PiP */
+ }
+
+ video.pause();
+ video.removeAttribute('src');
+ video.load();
  document.getElementById('player').classList.remove('open');
+ pipButton.textContent='▣ صورة داخل صورة';
 }
 
 document.getElementById('closePlayer').onclick=closePlayer;
+
 document.getElementById('player').onclick=e=>{
  if(e.target.id==='player')closePlayer();
 };
 
+/* النسخ الاحتياطي والتصدير */
 document.getElementById('exportData').onclick=()=>{
  try{
   const blob=new Blob([
@@ -891,6 +997,7 @@ document.getElementById('importFile').onchange=async e=>{
 };
 
 renderAll();
+updatePiPButton();
 </script>
 </body>
 </html>
