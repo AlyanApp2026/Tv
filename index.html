@@ -831,6 +831,13 @@ function updatePiPButton(){
  pipButton.textContent=isInPiP()?'العودة للمشغل':'▣ صورة داخل صورة';
 }
 
+function canPlayNativeHls(){
+ return Boolean(
+  video.canPlayType('application/vnd.apple.mpegurl') ||
+  video.canPlayType('application/x-mpegURL')
+ );
+}
+
 function cleanupStream(){
  if(hlsInstance){
   hlsInstance.destroy();
@@ -846,7 +853,12 @@ function attachStream(streamUrl){
  if(!streamUrl) return;
 
  const isHls=/\.m3u8(\?|$)/i.test(streamUrl);
- if(isHls && window.Hls && window.Hls.isSupported()){
+ if(isHls && canPlayNativeHls()){
+  video.src=streamUrl;
+  video.play().catch(()=>{
+   playerMessage.textContent='اضغط زر التشغيل داخل الفيديو لبدء المشاهدة.';
+  });
+ }else if(isHls && window.Hls && window.Hls.isSupported()){
   hlsInstance=new window.Hls({enableWorker:true});
   hlsInstance.loadSource(streamUrl);
   hlsInstance.attachMedia(video);
@@ -872,7 +884,8 @@ async function enterPictureInPicture(){
  playerMessage.textContent='';
 
  if(!supportsPiP()){
-  playerMessage.textContent='ميزة صورة داخل صورة غير مدعومة في هذا المتصفح أو على هذا الجهاز.';
+  playerMessage.textContent=
+   'في الشاشة الرئيسية للآيفون جرّب زر «صورة داخل صورة» المدمج داخل شريط تحكم الفيديو نفسه.';
   return;
  }
 
@@ -907,9 +920,11 @@ async function enterPictureInPicture(){
     : 'picture-in-picture';
    video.webkitSetPresentationMode(nextMode);
    updatePiPButton();
+   return;
   }
  }catch(error){
-  playerMessage.textContent='تعذر تفعيل صورة داخل صورة. تأكد من أن الفيديو يعمل وأن المتصفح يسمح بـ PiP.';
+  playerMessage.textContent=
+   'على الآيفون (الشاشة الرئيسية): إذا لم يفتح من الزر العلوي، شغّل الفيديو واضغط أيقونة PiP داخل شريط تحكم الفيديو.';
   updatePiPButton();
  }
 }
