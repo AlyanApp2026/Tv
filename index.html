@@ -30,10 +30,34 @@ body{padding-bottom:90px}
 button,input,select{font:inherit}
 button{cursor:pointer}
 .app{width:100%;max-width:850px;margin:auto;padding-bottom:20px}
-.brand{
- display:block;width:100%;height:auto;max-height:190px;
- object-fit:contain;background:#050505;
+
+/* الهيدر: إخفاء شريط الحالة المطبوع داخل الصورة */
+.brand-wrap{
+ position:relative;
+ width:100%;
+ overflow:hidden;
+ background:#050505;
 }
+.brand-wrap::before{
+ content:"";
+ position:absolute;
+ top:0;
+ left:0;
+ right:0;
+ height:34px;
+ background:#050505;
+ z-index:2;
+ pointer-events:none;
+}
+.brand{
+ display:block;
+ width:100%;
+ height:auto;
+ max-height:190px;
+ object-fit:contain;
+ background:#050505;
+}
+
 .page{display:none;padding:15px}
 .page.active{display:block}
 .search-wrap{padding:14px 0}
@@ -83,19 +107,10 @@ button{cursor:pointer}
  justify-content:center;gap:7px;
 }
 .channel:active{transform:scale(.98)}
-
-/* مساحة موحدة لشعارات القنوات */
 .channel-logo{
- display:block;
- width:100px;
- height:68px;
- max-width:90%;
- object-fit:contain;
- object-position:center;
- background:#fff;
- border-radius:9px;
- padding:2px;
- flex-shrink:0;
+ display:block;width:100px;height:68px;max-width:90%;
+ object-fit:contain;object-position:center;
+ background:#fff;border-radius:9px;padding:2px;flex-shrink:0;
 }
 .fallback{
  color:#f1d27d;font-weight:bold;font-size:14px;
@@ -107,8 +122,7 @@ button{cursor:pointer}
 .news-card{
  background:var(--panel2);border:1px solid var(--line);
  color:white;border-radius:12px;padding:13px;
- display:flex;align-items:center;gap:10px;text-align:right;
- min-height:85px;
+ display:flex;align-items:center;gap:10px;text-align:right;min-height:85px;
 }
 .news-card .channel-logo{
  width:65px;height:52px;max-width:65px;flex-shrink:0;
@@ -148,17 +162,10 @@ input,select{
  border-radius:8px;padding:2px;flex-shrink:0;
 }
 .logo-preview{
- display:block;
- width:180px;
- height:105px;
- max-width:100%;
- object-fit:contain;
- object-position:center;
- background:#fff;
- border:1px solid var(--gold);
- border-radius:12px;
- padding:3px;
- margin-top:12px;
+ display:block;width:180px;height:105px;max-width:100%;
+ object-fit:contain;object-position:center;background:#fff;
+ border:1px solid var(--gold);border-radius:12px;
+ padding:3px;margin-top:12px;
 }
 .logo-upload{
  height:auto;min-height:45px;padding:10px;
@@ -209,7 +216,10 @@ a{color:var(--gold)}
 <body>
 <div class="app">
 
-<img class="brand" src="assets/header-brand.jpg" alt="ABO FAHAD TV">
+<!-- الهيدر المعدل -->
+<div class="brand-wrap">
+ <img class="brand" src="assets/header-brand.jpg" alt="ABO FAHAD TV">
+</div>
 
 <main id="homePage" class="page active" style="padding:0">
  <div class="search-wrap" style="padding:14px 15px">
@@ -275,7 +285,6 @@ a{color:var(--gold)}
 
  <div class="card">
   <h3 id="formTitle">إضافة قناة</h3>
-
   <label>اسم القناة</label>
   <input id="channelName" placeholder="مثال: beIN SPORTS 1">
 
@@ -574,12 +583,10 @@ const logoInput=document.getElementById('channelLogo');
 const logoPreview=document.getElementById('logoPreview');
 const removeLogo=document.getElementById('removeLogo');
 
-/* عرض معاينة الشعار */
 function showLogoPreview(src){
  selectedLogo=src||'';
  logoPreview.hidden=!selectedLogo;
  removeLogo.hidden=!selectedLogo;
-
  if(selectedLogo){
   logoPreview.src=selectedLogo;
  }else{
@@ -587,14 +594,6 @@ function showLogoPreview(src){
  }
 }
 
-/*
-  معالجة الشعار:
-  1- قراءة الصورة.
-  2- اكتشاف المساحة الفعلية للشعار.
-  3- قص الهوامش البيضاء والشفافة الزائدة.
-  4- وضع الشعار في مساحة موحدة.
-  5- الحفاظ على نسبة أبعاد الشعار دون تشويه.
-*/
 function normalizeLogo(image){
  const sourceCanvas=document.createElement('canvas');
  sourceCanvas.width=image.naturalWidth||image.width;
@@ -612,10 +611,7 @@ function normalizeLogo(image){
  for(let y=0;y<height;y++){
   for(let x=0;x<width;x++){
    const i=(y*width+x)*4;
-   const r=pixels[i];
-   const g=pixels[i+1];
-   const b=pixels[i+2];
-   const a=pixels[i+3];
+   const r=pixels[i],g=pixels[i+1],b=pixels[i+2],a=pixels[i+3];
 
    const transparent=a<25;
    const nearlyWhite=r>244&&g>244&&b>244;
@@ -630,10 +626,6 @@ function normalizeLogo(image){
   }
  }
 
- /*
-   إذا كانت الصورة شعاراً أبيض أو أسود بالكامل،
-   نستخدم الصورة كاملة بدلاً من قصها بالخطأ.
- */
  if(maxX<0||maxY<0){
   minX=0;minY=0;maxX=width-1;maxY=height-1;
  }
@@ -641,9 +633,6 @@ function normalizeLogo(image){
  let cropW=maxX-minX+1;
  let cropH=maxY-minY+1;
 
- /*
-   هامش بسيط حول الشعار بعد القص.
- */
  const marginX=Math.round(cropW*0.035);
  const marginY=Math.round(cropH*0.06);
 
@@ -652,10 +641,6 @@ function normalizeLogo(image){
  cropW=Math.min(width-minX,cropW+marginX*2);
  cropH=Math.min(height-minY,cropH+marginY*2);
 
- /*
-   مساحة موحدة لجميع الشعارات.
-   يتم احتواء الشعار داخلها دون تمديد.
- */
  const output=document.createElement('canvas');
  output.width=400;
  output.height=220;
@@ -664,26 +649,16 @@ function normalizeLogo(image){
  ctx.fillStyle='#ffffff';
  ctx.fillRect(0,0,output.width,output.height);
 
- const paddingX=18;
- const paddingY=18;
+ const paddingX=18,paddingY=18;
  const availableW=output.width-paddingX*2;
  const availableH=output.height-paddingY*2;
 
- const scale=Math.min(
-  availableW/cropW,
-  availableH/cropH
- );
-
- const drawW=cropW*scale;
- const drawH=cropH*scale;
+ const scale=Math.min(availableW/cropW,availableH/cropH);
+ const drawW=cropW*scale,drawH=cropH*scale;
  const drawX=(output.width-drawW)/2;
  const drawY=(output.height-drawH)/2;
 
- ctx.drawImage(
-  sourceCanvas,
-  minX,minY,cropW,cropH,
-  drawX,drawY,drawW,drawH
- );
+ ctx.drawImage(sourceCanvas,minX,minY,cropW,cropH,drawX,drawY,drawW,drawH);
 
  return output.toDataURL('image/jpeg',0.90);
 }
@@ -705,23 +680,18 @@ logoInput.addEventListener('change',()=>{
  }
 
  const reader=new FileReader();
-
  reader.onload=()=>{
   const img=new Image();
-
   img.onload=()=>{
    try{
-    const processedLogo=normalizeLogo(img);
-    showLogoPreview(processedLogo);
+    showLogoPreview(normalizeLogo(img));
    }catch(error){
     alert('تعذرت معالجة الشعار. جرّب صورة أخرى.');
    }
   };
-
   img.onerror=()=>alert('تعذر قراءة الصورة');
   img.src=reader.result;
  };
-
  reader.onerror=()=>alert('تعذرت قراءة الملف');
  reader.readAsDataURL(file);
 });
