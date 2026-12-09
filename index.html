@@ -24,6 +24,9 @@
 .news-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.news-card{background:var(--panel2);border:1px solid var(--line);color:white;border-radius:12px;padding:13px;display:flex;align-items:center;gap:10px;text-align:right;min-height:85px}.news-card .channel-logo{width:65px;height:52px;max-width:65px;flex-shrink:0}.news-card b{color:var(--gold);display:block;margin-bottom:5px}.small{font-size:12px;color:var(--muted);line-height:1.7}.empty{color:var(--muted);text-align:center;padding:25px 10px;background:#111;border:1px solid #29231a;border-radius:12px}.gold-title{color:var(--gold);font-size:21px;margin:8px 0 20px}.card{background:var(--panel);border:1px solid #302719;border-radius:14px;padding:16px;margin:14px 0}.card h3{color:var(--gold);margin:0 0 15px;font-size:17px}.card p{line-height:1.8;color:#ddd}label{display:block;color:#ddd;font-size:13px;margin:13px 0 7px}input,select{width:100%;height:45px;padding:0 12px;background:#080808;color:#fff;border:1px solid #393027;border-radius:9px;outline:none}.form-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px} .btn{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#111;border:0;border-radius:9px;padding:11px 17px;font-weight:bold}.btn.secondary{background:#242424;color:var(--gold);border:1px solid #514124}#manageList .card{margin:10px 0;padding:13px}#manageList .form-actions{margin-top:10px}#manageList .btn{padding:9px 12px;font-size:12px}.manage-row{display:flex;align-items:center;gap:10px}.manage-logo{width:75px;height:55px;max-width:75px;object-fit:contain;object-position:center;background:#fff;border-radius:8px;padding:2px;flex-shrink:0}.logo-preview{display:block;width:180px;height:105px;max-width:100%;object-fit:contain;object-position:center;background:#fff;border:1px solid var(--gold);border-radius:12px;padding:3px;margin-top:12px}.logo-upload{height:auto;min-height:45px;padding:10px;border:1px dashed #8b7138;background:#080808}.remove-logo{margin-top:9px}
 .bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:50;display:flex;justify-content:space-around;align-items:center;background:rgba(10,10,10,.97);border-top:1px solid #493a20;padding:9px 3px calc(9px + env(safe-area-inset-bottom))}.nav-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;color:#888;font-size:11px;padding:3px 0}.nav-item .ico{font-size:21px;line-height:24px}.nav-item.active{color:var(--gold)}
 .player{display:none;position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.94);align-items:center;justify-content:center;padding:15px}.player.open{display:flex}.player-box{width:100%;max-width:750px;background:#111;border:1px solid #59451e;border-radius:14px;padding:14px}.player-top{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--gold);margin-bottom:12px}.player-actions{display:flex;align-items:center;gap:7px}.close,.pip-button{background:#292929;color:#fff;border:1px solid #59451e;padding:8px 12px;border-radius:8px;white-space:nowrap}.pip-button{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#111;border-color:var(--gold);font-weight:bold}.pip-button:disabled{opacity:.45;cursor:not-allowed}video{width:100%;max-height:65vh;background:#000;border-radius:9px}a{color:var(--gold)}[hidden]{display:none!important}
+
+.iptv-toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.iptv-toolbar input{flex:1;min-width:180px}.iptv-tabs{display:flex;gap:8px;overflow-x:auto;padding:8px 0 14px}.iptv-tabs button{white-space:nowrap;background:#151515;color:#ccc;border:1px solid #40331c;border-radius:20px;padding:9px 15px}.iptv-tabs button.active{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#111;font-weight:bold}.iptv-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.iptv-item{display:flex;align-items:center;gap:10px;min-width:0;text-align:right;background:linear-gradient(145deg,#202020,#0d0d0d);color:#fff;border:1px solid #493a20;border-radius:12px;padding:10px}.iptv-item img{width:48px;height:48px;object-fit:contain;background:#fff;border-radius:8px;padding:3px;flex-shrink:0}.iptv-item .iptv-fallback{width:48px;height:48px;display:grid;place-items:center;background:#292319;color:var(--gold);border-radius:8px;font-size:20px;flex-shrink:0}.iptv-item b{display:block;color:var(--gold);font-size:13px;line-height:1.5;overflow-wrap:anywhere}.iptv-item small{display:block;color:#aaa;font-size:11px;margin-top:4px}.iptv-status{color:#aaa;font-size:12px;line-height:1.8;margin-top:10px}.iptv-count{color:var(--gold);font-size:12px}
+@media(max-width:520px){.iptv-grid{grid-template-columns:1fr}.nav-item{font-size:10px}.nav-item .ico{font-size:18px}}
 @media(max-width:380px){.channel-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.channel-logo{width:105px;height:68px}.nav-item{font-size:10px}.nav-item .ico{font-size:19px}.player{padding:8px}.player-box{padding:10px}.player-top{flex-wrap:wrap}.close,.pip-button{padding:8px 9px;font-size:12px}}
 </style>
 </head>
@@ -51,8 +54,26 @@
  <label>رابط البث (اختياري)</label><input id="channelUrl" type="url" placeholder="https://...m3u8"><label>رابط الجدول الرسمي (اختياري)</label><input id="channelSchedule" type="url" placeholder="https://..."><div class="form-actions"><button class="btn" id="saveChannel">حفظ القناة</button><button class="btn secondary" id="cancelEdit" hidden>إلغاء</button></div></div>
  <div class="card"><h3>النسخ الاحتياطي</h3><div class="form-actions"><button class="btn" id="exportData">تصدير JSON</button><button class="btn secondary" id="importButton">استيراد JSON</button><input id="importFile" type="file" accept="application/json,.json" hidden></div></div>
 </section>
+<section id="myiptvPage" class="page">
+ <h2 class="gold-title">MYIPTV</h2>
+ <div class="card">
+  <h3>اشتراك IPTV</h3>
+  <p class="small">أدخل رابط قائمة M3U أو رابط get.php الخاص باشتراكك، ثم اضغط تحميل القائمة. لا تشارك رابط اشتراكك مع الآخرين.</p>
+  <label for="iptvUrl">رابط الاشتراك (M3U)</label>
+  <div class="iptv-toolbar"><input id="iptvUrl" type="url" inputmode="url" placeholder="https://.../get.php?..."><button class="btn" id="loadIptv" type="button">تحميل القائمة</button></div>
+  <div class="iptv-status" id="iptvStatus">لم يتم تحميل قائمة بعد. سيُحفظ الرابط على هذا الجهاز فقط.</div>
+ </div>
+ <div class="iptv-tabs" id="iptvTabs">
+  <button class="active" data-iptv-cat="live">القنوات المباشرة</button>
+  <button data-iptv-cat="movies">الأفلام</button>
+  <button data-iptv-cat="series">المسلسلات</button>
+ </div>
+ <div class="search-wrap"><input class="search" id="iptvSearch" placeholder="⌕ البحث في MYIPTV..." autocomplete="off"></div>
+ <div class="iptv-count" id="iptvCount"></div>
+ <div id="iptvList" class="iptv-grid"></div>
+</section>
 </div>
-<nav class="bottom-nav"><button class="nav-item active" data-page="homePage"><span class="ico">⌂</span>الرئيسية</button><button class="nav-item" data-page="favoritesPage"><span class="ico">☆</span>المفضلة</button><button class="nav-item" data-page="schedulePage"><span class="ico">▦</span>الجدول</button><button class="nav-item" data-page="aboutPage"><span class="ico">♜</span>حول التطبيق</button><button class="nav-item" data-page="settingsPage"><span class="ico">⚙</span>الإعدادات</button></nav>
+<nav class="bottom-nav"><button class="nav-item active" data-page="homePage"><span class="ico">⌂</span>الرئيسية</button><button class="nav-item" data-page="favoritesPage"><span class="ico">☆</span>المفضلة</button><button class="nav-item" data-page="schedulePage"><span class="ico">▦</span>الجدول</button><button class="nav-item" data-page="aboutPage"><span class="ico">♜</span>حول التطبيق</button><button class="nav-item" data-page="myiptvPage"><span class="ico">▣</span>MYIPTV</button><button class="nav-item" data-page="settingsPage"><span class="ico">⚙</span>الإعدادات</button></nav>
 <div class="player" id="player"><div class="player-box"><div class="player-top"><b id="playerTitle">تشغيل القناة</b><div class="player-actions"><button class="pip-button" id="pipButton" type="button">▣ صورة داخل صورة</button><button class="close" id="closePlayer" type="button">إغلاق ✕</button></div></div><video id="video" controls playsinline webkit-playsinline></video><p class="small" id="playerMessage"></p></div></div>
 <script>
 'use strict';
@@ -115,6 +136,79 @@ function closePlayer(){playerOpen=false;document.getElementById('player').classL
 document.getElementById('exportData').onclick=()=>{try{const blob=new Blob([JSON.stringify({app:'ABO FAHAD TV',version:2,channels},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='abo-fahad-tv-backup.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);}catch(err){alert('تعذر إنشاء النسخة الاحتياطية');}};
 document.getElementById('importButton').onclick=()=>document.getElementById('importFile').click();
 document.getElementById('importFile').onchange=async e=>{const input=e.target,f=input.files?.[0];if(!f)return;try{if(f.size>15*1024*1024)throw Error('حجم ملف النسخة الاحتياطية أكبر من 15 ميجابايت');const data=JSON.parse(await f.text()),list=Array.isArray(data)?data:data.channels;if(!Array.isArray(list)||list.length>500)throw Error('ملف غير صالح أو يحتوي عدداً كبيراً من القنوات');if(!confirm('استيراد القنوات؟ سيتم دمجها مع القنوات الحالية وتحديث القنوات ذات المعرف نفسه، مع تخطي القنوات المكررة بالاسم والتصنيف.'))return;const map=new Map(channels.map(c=>[String(c.id),{...c}]));const nameKeys=new Set(channels.map(c=>c.category+'|'+c.name.trim().toLowerCase()));let added=0,updated=0,skipped=0;for(const raw of list){if(!raw||typeof raw!=='object'||typeof raw.name!=='string'||!raw.name.trim()){skipped++;continue;}const cat=['bein','thamanyah','other','news'].includes(raw.category)?raw.category:'other';const id=String(raw.id||makeId());const logo=validLogo(raw.logo)?raw.logo:'';const existing=map.get(id);if(existing){map.set(id,{...existing,name:raw.name.trim(),category:cat,url:validUrl(raw.url||''),schedule:validUrl(raw.schedule||''),favorite:!!raw.favorite,logo:logo||existing.logo||''});updated++;continue;}const key=cat+'|'+raw.name.trim().toLowerCase();if(nameKeys.has(key)){skipped++;continue;}map.set(id,{id,name:raw.name.trim(),category:cat,url:validUrl(raw.url||''),schedule:validUrl(raw.schedule||''),favorite:!!raw.favorite,lockedDefault:false,logo});nameKeys.add(key);added++;}const previous=channels;channels=[...map.values()];try{save();}catch(err){channels=previous;throw err;}renderAll();alert(`اكتمل الاستيراد. أضيف: ${added}، حُدّث: ${updated}، تم تخطي: ${skipped}.`);}catch(err){alert(err.message||'تعذر الاستيراد. تحقق من الملف أو مساحة التخزين.');}finally{input.value='';}};
+
+/* MYIPTV: قراءة قوائم M3U وتقسيمها حسب اسم المجموعة */
+const IPTV_URL_STORE='abo_fahad_tv_m3u_url_v1';
+let iptvItems=[],iptvCategory='live';
+const iptvUrlInput=document.getElementById('iptvUrl');
+try{iptvUrlInput.value=localStorage.getItem(IPTV_URL_STORE)||'';}catch(e){}
+function classifyIptv(group,title,url){
+ const text=(String(group||'')+' '+String(title||'')).toLowerCase();
+ if(/movie|movies|vod|film|films|أفلام|افلام|فيلم/.test(text))return 'movies';
+ if(/series|season|episode|مسلسل|مسلسلات|حلقات|موسم/.test(text))return 'series';
+ return 'live';
+}
+function parseM3U(source){
+ const lines=String(source||'').replace(/^\uFEFF/,'').split(/\r?\n/);
+ const result=[];let pending=null;
+ for(const raw of lines){
+  const line=raw.trim();if(!line)continue;
+  if(line.startsWith('#EXTINF')){
+   const comma=line.indexOf(',');
+   const info=comma>=0?line.slice(0,comma):line;
+   const title=comma>=0?line.slice(comma+1).trim():'قناة بدون اسم';
+   const attr=(name)=>{const m=info.match(new RegExp(name+'="([^"]*)"','i'));return m?m[1]:'';};
+   pending={title:title||attr('tvg-name')||'بدون اسم',group:attr('group-title'),logo:attr('tvg-logo')};
+  }else if(!line.startsWith('#')&&pending){
+   let stream='';try{const u=new URL(line);if(['http:','https:'].includes(u.protocol))stream=u.href;}catch(e){}
+   if(stream){result.push({title:pending.title,group:pending.group,logo:pending.logo, url:stream,kind:classifyIptv(pending.group,pending.title,stream)});}
+   pending=null;
+  }
+ }
+ return result;
+}
+function renderIptv(){
+ const q=document.getElementById('iptvSearch').value.trim().toLowerCase();
+ const list=iptvItems.filter(x=>x.kind===iptvCategory&&(`${x.title} ${x.group}`.toLowerCase().includes(q)));
+ document.querySelectorAll('[data-iptv-cat]').forEach(b=>b.classList.toggle('active',b.dataset.iptvCat===iptvCategory));
+ document.getElementById('iptvCount').textContent=`${list.length} عنصر`;
+ document.getElementById('iptvList').innerHTML=list.map((x,i)=>{
+  const logo=validUrl(x.logo);
+  return `<button class="iptv-item" data-iptv-play="${iptvItems.indexOf(x)}">${logo?`<img src="${esc(logo)}" alt="" loading="lazy" onerror="this.hidden=true">`:'<span class="iptv-fallback">▶</span>'}<span><b>${esc(x.title)}</b><small>${esc(x.group|| (x.kind==='live'?'قناة مباشرة':x.kind==='movies'?'فيلم':'مسلسل'))}</small></span></button>`;
+ }).join('')||'<div class="empty">لا توجد نتائج في هذا القسم</div>';
+}
+async function loadIptv(){
+ const url=validUrl(iptvUrlInput.value.trim());
+ if(!url){alert('أدخل رابط اشتراك M3U صحيحاً يبدأ بـ http:// أو https://');return;}
+ const status=document.getElementById('iptvStatus'),button=document.getElementById('loadIptv');
+ button.disabled=true;button.textContent='جارٍ التحميل...';status.textContent='جارٍ الاتصال بمزود الاشتراك وقراءة القائمة...';
+ try{
+  const response=await fetch(url,{method:'GET',mode:'cors',cache:'no-store'});
+  if(!response.ok)throw Error(`تعذر جلب القائمة (HTTP ${response.status}).`);
+  const content=await response.text();
+  if(!content.trim().startsWith('#EXTM3U')&&!content.includes('#EXTINF'))throw Error('الرابط لم يُرجع قائمة M3U صالحة. تحقق من رابط الاشتراك.');
+  const parsed=parseM3U(content);
+  if(!parsed.length)throw Error('تم فتح الرابط لكن لم يتم العثور على عناصر صالحة داخل القائمة.');
+  iptvItems=parsed;
+  try{localStorage.setItem(IPTV_URL_STORE,url);}catch(e){}
+  const counts={live:parsed.filter(x=>x.kind==='live').length,movies:parsed.filter(x=>x.kind==='movies').length,series:parsed.filter(x=>x.kind==='series').length};
+  status.textContent=`تم تحميل ${parsed.length} عنصر — قنوات: ${counts.live}، أفلام: ${counts.movies}، مسلسلات: ${counts.series}.`;
+  iptvCategory='live';renderIptv();
+ }catch(error){
+  status.textContent=(error instanceof TypeError||/fetch|network|CORS/i.test(error.message))?'تعذر الاتصال من المتصفح. قد يمنع مزود الخدمة CORS؛ جرّب رابط M3U يدعم الوصول من المتصفح أو نحتاج وسيطاً آمناً على الخادم.':(error.message||'حدث خطأ أثناء تحميل القائمة.');
+ }finally{button.disabled=false;button.textContent='تحميل القائمة';}
+}
+document.getElementById('loadIptv').addEventListener('click',loadIptv);
+document.getElementById('iptvUrl').addEventListener('keydown',e=>{if(e.key==='Enter')loadIptv();});
+document.getElementById('iptvSearch').addEventListener('input',renderIptv);
+document.querySelectorAll('[data-iptv-cat]').forEach(b=>b.addEventListener('click',()=>{iptvCategory=b.dataset.iptvCat;renderIptv();}));
+document.getElementById('iptvList').addEventListener('click',e=>{
+ const item=e.target.closest('[data-iptv-play]');if(!item)return;
+ const x=iptvItems[Number(item.dataset.iptvPlay)];if(!x)return;
+ playerOpen=true;document.getElementById('playerTitle').textContent=x.title;
+ playerMessage.textContent='';document.getElementById('player').classList.add('open');updatePiPButton();attachStream(x.url);
+});
+
 renderAll();updatePiPButton();
 </script>
 </body>
