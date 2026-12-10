@@ -57,11 +57,11 @@
 <section id="myiptvPage" class="page">
  <h2 class="gold-title">MYIPTV</h2>
  <div class="card">
-  <h3>اشتراك IPTV</h3>
-  <p class="small">أدخل رابط قائمة M3U أو رابط get.php الخاص باشتراكك، ثم اضغط تحميل القائمة. لا تشارك رابط اشتراكك مع الآخرين.</p>
-  <label for="iptvUrl">رابط الاشتراك (M3U)</label>
-  <div class="iptv-toolbar"><input id="iptvUrl" type="url" inputmode="url" placeholder="http:// أو https:// رابط اشتراكك"><button class="btn" id="loadIptv" type="button">تحميل القائمة</button><button class="btn secondary" id="deleteIptv" type="button">حذف الاشتراك</button></div>
-  <div class="iptv-status" id="iptvStatus">لم يتم تحميل قائمة بعد. سيُحفظ الرابط على هذا الجهاز فقط.</div>
+  <h3>استيراد قائمة IPTV</h3>
+  <p class="small">اختر ملف قائمة M3U أو M3U8 من تطبيق «الملفات» في الآيفون. ستُقرأ القائمة وتُقسّم تلقائياً إلى قنوات مباشرة وأفلام ومسلسلات، ثم تُحفظ على هذا الجهاز.</p>
+  <label for="iptvFile">ملف القائمة (M3U / M3U8)</label>
+  <div class="iptv-toolbar"><input id="iptvFile" type="file" accept=".m3u,.m3u8,audio/x-mpegurl,application/vnd.apple.mpegurl,text/plain"><button class="btn" id="loadIptv" type="button">استيراد الملف</button><button class="btn secondary" id="deleteIptv" type="button">حذف القائمة</button></div>
+  <div class="iptv-status" id="iptvStatus">لم يتم استيراد قائمة بعد. اختر ملف M3U من تطبيق «الملفات».</div>
  </div>
  <div class="iptv-tabs" id="iptvTabs">
   <button class="active" data-iptv-cat="live">القنوات المباشرة</button>
@@ -137,91 +137,70 @@ document.getElementById('exportData').onclick=()=>{try{const blob=new Blob([JSON
 document.getElementById('importButton').onclick=()=>document.getElementById('importFile').click();
 document.getElementById('importFile').onchange=async e=>{const input=e.target,f=input.files?.[0];if(!f)return;try{if(f.size>15*1024*1024)throw Error('حجم ملف النسخة الاحتياطية أكبر من 15 ميجابايت');const data=JSON.parse(await f.text()),list=Array.isArray(data)?data:data.channels;if(!Array.isArray(list)||list.length>500)throw Error('ملف غير صالح أو يحتوي عدداً كبيراً من القنوات');if(!confirm('استيراد القنوات؟ سيتم دمجها مع القنوات الحالية وتحديث القنوات ذات المعرف نفسه، مع تخطي القنوات المكررة بالاسم والتصنيف.'))return;const map=new Map(channels.map(c=>[String(c.id),{...c}]));const nameKeys=new Set(channels.map(c=>c.category+'|'+c.name.trim().toLowerCase()));let added=0,updated=0,skipped=0;for(const raw of list){if(!raw||typeof raw!=='object'||typeof raw.name!=='string'||!raw.name.trim()){skipped++;continue;}const cat=['bein','thamanyah','other','news'].includes(raw.category)?raw.category:'other';const id=String(raw.id||makeId());const logo=validLogo(raw.logo)?raw.logo:'';const existing=map.get(id);if(existing){map.set(id,{...existing,name:raw.name.trim(),category:cat,url:validUrl(raw.url||''),schedule:validUrl(raw.schedule||''),favorite:!!raw.favorite,logo:logo||existing.logo||''});updated++;continue;}const key=cat+'|'+raw.name.trim().toLowerCase();if(nameKeys.has(key)){skipped++;continue;}map.set(id,{id,name:raw.name.trim(),category:cat,url:validUrl(raw.url||''),schedule:validUrl(raw.schedule||''),favorite:!!raw.favorite,lockedDefault:false,logo});nameKeys.add(key);added++;}const previous=channels;channels=[...map.values()];try{save();}catch(err){channels=previous;throw err;}renderAll();alert(`اكتمل الاستيراد. أضيف: ${added}، حُدّث: ${updated}، تم تخطي: ${skipped}.`);}catch(err){alert(err.message||'تعذر الاستيراد. تحقق من الملف أو مساحة التخزين.');}finally{input.value='';}};
 
-/* MYIPTV: حفظ رابط الاشتراك والقائمة على الجهاز */
-const IPTV_URL_STORE='abo_fahad_tv_m3u_url_v1';
+/* MYIPTV: استيراد ملف M3U محلياً وحفظ القائمة على الجهاز */
 const IPTV_DB='abo_fahad_tv_iptv_v1',IPTV_STORE='playlist';
 let iptvItems=[],iptvCategory='live';
-const iptvUrlInput=document.getElementById('iptvUrl');
-try{iptvUrlInput.value=localStorage.getItem(IPTV_URL_STORE)||'';}catch(e){}
-function saveIptvUrl(){try{const v=iptvUrlInput.value.trim();if(v)localStorage.setItem(IPTV_URL_STORE,v);else localStorage.removeItem(IPTV_URL_STORE);}catch(e){document.getElementById('iptvStatus').textContent='تعذر حفظ الرابط في مساحة التخزين المحلية.';}}
-function openIptvDB(){return new Promise((resolve,reject)=>{if(!('indexedDB' in window)){reject(Error('IndexedDB غير مدعوم'));return;}const req=indexedDB.open(IPTV_DB,1);req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains(IPTV_STORE))req.result.createObjectStore(IPTV_STORE);};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error||Error('تعذر فتح قاعدة البيانات'));});}
-async function saveIptvCache(items){const db=await openIptvDB();return new Promise((resolve,reject)=>{const tx=db.transaction(IPTV_STORE,'readwrite');tx.objectStore(IPTV_STORE).put(items,'items');tx.oncomplete=()=>{db.close();resolve();};tx.onerror=()=>{db.close();reject(tx.error||Error('تعذر حفظ القائمة'));};});}
+const iptvFileInput=document.getElementById('iptvFile');
+function openIptvDB(){return new Promise((resolve,reject)=>{if(!('indexedDB' in window)){reject(Error('ميزة الحفظ المحلي غير مدعومة في هذا المتصفح'));return;}const req=indexedDB.open(IPTV_DB,1);req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains(IPTV_STORE))req.result.createObjectStore(IPTV_STORE);};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error||Error('تعذر فتح مساحة حفظ القائمة'));});}
+async function saveIptvCache(items){const db=await openIptvDB();return new Promise((resolve,reject)=>{const tx=db.transaction(IPTV_STORE,'readwrite');tx.objectStore(IPTV_STORE).put(items,'items');tx.oncomplete=()=>{db.close();resolve();};tx.onerror=()=>{db.close();reject(tx.error||Error('تعذر حفظ القائمة على الجهاز'));};tx.onabort=()=>{db.close();reject(tx.error||Error('توقف حفظ القائمة'));};});}
 async function readIptvCache(){const db=await openIptvDB();return new Promise((resolve,reject)=>{const req=db.transaction(IPTV_STORE,'readonly').objectStore(IPTV_STORE).get('items');req.onsuccess=()=>{const value=req.result;db.close();resolve(Array.isArray(value)?value:[]);};req.onerror=()=>{db.close();reject(req.error||Error('تعذر قراءة القائمة المحفوظة'));};});}
 async function deleteIptvCache(){const db=await openIptvDB();return new Promise((resolve,reject)=>{const tx=db.transaction(IPTV_STORE,'readwrite');tx.objectStore(IPTV_STORE).delete('items');tx.oncomplete=()=>{db.close();resolve();};tx.onerror=()=>{db.close();reject(tx.error||Error('تعذر حذف القائمة'));};});}
-iptvUrlInput.addEventListener('input',saveIptvUrl);
-iptvUrlInput.addEventListener('change',saveIptvUrl);
 function classifyIptv(group,title,url){
- const text=(String(group||'')+' '+String(title||'')+' '+String(url||'')).toLowerCase();
- if(/\b(movie|movies|vod|film|films)\b|\/movie\/|أفلام|افلام|فيلم/.test(text))return 'movies';
- if(/\b(series|season|episode|tvshows)\b|\/series\/|مسلسل|مسلسلات|حلقات|موسم/.test(text))return 'series';
+ const value=(String(group||'')+' '+String(title||'')+' '+String(url||'')).toLowerCase();
+ if(/\b(movie|movies|vod|film|films)\b|\/movie\/|أفلام|افلام|فيلم/.test(value))return 'movies';
+ if(/\b(series|season|episode|tvshows)\b|\/series\/|مسلسل|مسلسلات|حلقات|موسم/.test(value))return 'series';
  return 'live';
 }
 function parseM3U(source){
- const lines=String(source||'').replace(/^\uFEFF/,'').split(/\r?\n/);
- const result=[];let pending=null;
+ const lines=String(source||'').replace(/^\uFEFF/,'').split(/\r?\n/),items=[];let pending=null;
  for(const raw of lines){
   const line=raw.trim();if(!line)continue;
   if(line.startsWith('#EXTINF')){
-   const comma=line.indexOf(',');
-   const info=comma>=0?line.slice(0,comma):line;
-   const title=comma>=0?line.slice(comma+1).trim():'قناة بدون اسم';
-   const attr=(name)=>{const m=info.match(new RegExp(name+'="([^"]*)"','i'));return m?m[1]:'';};
-   pending={title:title||attr('tvg-name')||'بدون اسم',group:attr('group-title'),logo:attr('tvg-logo')};
+   const comma=line.indexOf(','),info=comma>=0?line.slice(0,comma):line;
+   const title=comma>=0?line.slice(comma+1).trim():'';
+   const attr=name=>{const re=new RegExp('(?:^|\\s)'+name+'="([^"]*)"','i');const m=info.match(re);return m?m[1]:'';};
+   pending={title:title||attr('tvg-name')||'عنصر بدون اسم',group:attr('group-title'),logo:attr('tvg-logo')};
   }else if(!line.startsWith('#')&&pending){
    let stream='';try{const u=new URL(line);if(['http:','https:'].includes(u.protocol))stream=u.href;}catch(e){}
-   if(stream){result.push({title:pending.title,group:pending.group,logo:pending.logo, url:stream,kind:classifyIptv(pending.group,pending.title,stream)});}
+   if(stream)items.push({title:pending.title,group:pending.group,logo:pending.logo,url:stream,kind:classifyIptv(pending.group,pending.title,stream)});
    pending=null;
   }
  }
- return result;
+ return items;
 }
 function renderIptv(){
  const q=document.getElementById('iptvSearch').value.trim().toLowerCase();
  const list=iptvItems.filter(x=>x.kind===iptvCategory&&(`${x.title} ${x.group}`.toLowerCase().includes(q)));
  document.querySelectorAll('[data-iptv-cat]').forEach(b=>b.classList.toggle('active',b.dataset.iptvCat===iptvCategory));
  document.getElementById('iptvCount').textContent=`${list.length} عنصر`;
- document.getElementById('iptvList').innerHTML=list.map((x,i)=>{
-  const logo=validUrl(x.logo);
-  return `<button class="iptv-item" data-iptv-play="${iptvItems.indexOf(x)}">${logo?`<img src="${esc(logo)}" alt="" loading="lazy" onerror="this.hidden=true">`:'<span class="iptv-fallback">▶</span>'}<span><b>${esc(x.title)}</b><small>${esc(x.group|| (x.kind==='live'?'قناة مباشرة':x.kind==='movies'?'فيلم':'مسلسل'))}</small></span></button>`;
- }).join('')||'<div class="empty">لا توجد نتائج في هذا القسم</div>';
+ document.getElementById('iptvList').innerHTML=list.map(x=>{const logo=validUrl(x.logo);return `<button class="iptv-item" data-iptv-play="${iptvItems.indexOf(x)}">${logo?`<img src="${esc(logo)}" alt="" loading="lazy" onerror="this.hidden=true">`:'<span class="iptv-fallback">▶</span>'}<span><b>${esc(x.title)}</b><small>${esc(x.group||(x.kind==='live'?'قناة مباشرة':x.kind==='movies'?'فيلم':'مسلسل'))}</small></span></button>`;}).join('')||'<div class="empty">لا توجد نتائج في هذا القسم</div>';
 }
 async function loadIptv(){
- const url=validUrl(iptvUrlInput.value.trim());
- if(!url){alert('أدخل رابط اشتراك M3U صحيحاً يبدأ بـ http:// أو https://');return;}
+ const file=iptvFileInput.files&&iptvFileInput.files[0];
+ if(!file){alert('اختر ملف M3U أو M3U8 أولاً من تطبيق الملفات.');return;}
  const status=document.getElementById('iptvStatus'),button=document.getElementById('loadIptv');
- button.disabled=true;button.textContent='جارٍ التحميل...';status.textContent='جارٍ الاتصال بمزود الاشتراك وقراءة القائمة...';
+ if(file.size>100*1024*1024){alert('حجم الملف أكبر من 100 ميجابايت. اختر ملفاً أصغر.');return;}
+ button.disabled=true;button.textContent='جارٍ الاستيراد...';status.textContent='جارٍ قراءة ملف القائمة...';
  try{
-  saveIptvUrl();
-  if(location.protocol==='https:'&&new URL(url).protocol==='http:')throw Error('رابط اشتراكك يبدأ بـ http بينما التطبيق يعمل عبر https. المتصفح يمنع هذا الاتصال غالباً لأسباب أمنية (Mixed Content). نحتاج رابط HTTPS من المزود أو وسيطاً آمناً على الخادم.');
-  const response=await fetch(url,{method:'GET',mode:'cors',cache:'no-store',redirect:'follow'});
-  if(!response.ok)throw Error(`تعذر جلب القائمة (HTTP ${response.status}). تحقق من صلاحية الاشتراك أو من استجابة المزود.`);
-  const content=await response.text();
-  if(!content.trim().startsWith('#EXTM3U')&&!content.includes('#EXTINF'))throw Error('الخادم لم يُرجع ملف M3U. قد يكون الرابط يعيد صفحة تسجيل دخول أو رسالة خطأ بدلاً من القائمة.');
+  const content=await file.text();
+  if(!content.trim().startsWith('#EXTM3U')&&!content.includes('#EXTINF'))throw Error('الملف المحدد لا يبدو أنه قائمة M3U صالحة.');
   const parsed=parseM3U(content);
-  if(!parsed.length)throw Error('تم استلام الرد لكن لم يتم العثور على عناصر M3U صالحة.');
-  iptvItems=parsed;
-  try{await saveIptvCache(parsed);}catch(e){status.textContent='تم تحميل القائمة، لكن تعذر حفظ نسخة منها على الجهاز؛ ستحتاج إلى إعادة تحميلها لاحقاً.';}
-  try{localStorage.setItem(IPTV_URL_STORE,url);}catch(e){}
+  if(!parsed.length)throw Error('لم يتم العثور على روابط بث صالحة داخل الملف.');
+  await saveIptvCache(parsed);
+  iptvItems=parsed;iptvCategory='live';document.getElementById('iptvSearch').value='';
   const counts={live:parsed.filter(x=>x.kind==='live').length,movies:parsed.filter(x=>x.kind==='movies').length,series:parsed.filter(x=>x.kind==='series').length};
-  status.textContent=`تم تحميل ${parsed.length} عنصر — قنوات: ${counts.live}، أفلام: ${counts.movies}، مسلسلات: ${counts.series}.`;
-  iptvCategory='live';renderIptv();
- }catch(error){
-  status.textContent=(error instanceof TypeError||/fetch|network|CORS/i.test(error.message))?'تعذر الاتصال من المتصفح. قد يمنع مزود الخدمة CORS أو قد يكون الاتصال غير متاح من صفحة GitHub Pages. نحتاج رابطاً يسمح بالوصول من المتصفح أو وسيطاً آمناً على الخادم.':(error.message||'حدث خطأ أثناء تحميل القائمة.');
- }finally{button.disabled=false;button.textContent='تحميل القائمة';}
+  status.textContent=`تم استيراد ${parsed.length} عنصر من «${file.name}» وحفظها على الجهاز — قنوات: ${counts.live}، أفلام: ${counts.movies}، مسلسلات: ${counts.series}.`;
+  renderIptv();
+ }catch(error){status.textContent=error.message||'تعذر استيراد القائمة. تحقق من صيغة الملف.';}
+ finally{button.disabled=false;button.textContent='استيراد الملف';}
 }
 document.getElementById('loadIptv').addEventListener('click',loadIptv);
-document.getElementById('iptvUrl').addEventListener('keydown',e=>{if(e.key==='Enter')loadIptv();});
-document.getElementById('deleteIptv').addEventListener('click',async()=>{if(!confirm('هل تريد حذف رابط اشتراك MYIPTV والقائمة المحفوظة من هذا الجهاز؟'))return;try{localStorage.removeItem(IPTV_URL_STORE);}catch(e){}try{await deleteIptvCache();}catch(e){}iptvUrlInput.value='';iptvItems=[];iptvCategory='live';document.getElementById('iptvSearch').value='';document.getElementById('iptvStatus').textContent='تم حذف الاشتراك والقائمة المحفوظة من هذا الجهاز.';renderIptv();});
+iptvFileInput.addEventListener('change',()=>{const f=iptvFileInput.files&&iptvFileInput.files[0];if(f)document.getElementById('iptvStatus').textContent=`تم اختيار الملف: ${f.name} — اضغط «استيراد الملف».`;});
+document.getElementById('deleteIptv').addEventListener('click',async()=>{if(!confirm('هل تريد حذف قائمة MYIPTV المحفوظة من هذا الجهاز؟'))return;try{await deleteIptvCache();iptvItems=[];iptvCategory='live';iptvFileInput.value='';document.getElementById('iptvSearch').value='';document.getElementById('iptvStatus').textContent='تم حذف القائمة المحفوظة من هذا الجهاز.';renderIptv();}catch(e){document.getElementById('iptvStatus').textContent='تعذر حذف القائمة. حاول مرة أخرى.';}});
 document.getElementById('iptvSearch').addEventListener('input',renderIptv);
 document.querySelectorAll('[data-iptv-cat]').forEach(b=>b.addEventListener('click',()=>{iptvCategory=b.dataset.iptvCat;renderIptv();}));
-document.getElementById('iptvList').addEventListener('click',e=>{
- const item=e.target.closest('[data-iptv-play]');if(!item)return;
- const x=iptvItems[Number(item.dataset.iptvPlay)];if(!x)return;
- playerOpen=true;document.getElementById('playerTitle').textContent=x.title;
- playerMessage.textContent='';document.getElementById('player').classList.add('open');updatePiPButton();attachStream(x.url);
-});
-
-(async function restoreIptv(){try{const saved=await readIptvCache();if(saved.length){iptvItems=saved;const counts={live:saved.filter(x=>x.kind==='live').length,movies:saved.filter(x=>x.kind==='movies').length,series:saved.filter(x=>x.kind==='series').length};document.getElementById('iptvStatus').textContent=`تم استعادة ${saved.length} عنصر محفوظ — قنوات: ${counts.live}، أفلام: ${counts.movies}، مسلسلات: ${counts.series}.`;renderIptv();}else if(iptvUrlInput.value.trim()){document.getElementById('iptvStatus').textContent='رابط اشتراكك محفوظ. اضغط تحميل القائمة لتحديث المحتوى.';}}catch(e){if(iptvUrlInput.value.trim())document.getElementById('iptvStatus').textContent='رابط الاشتراك محفوظ. اضغط تحميل القائمة لاستعادة القائمة.';}})();
+document.getElementById('iptvList').addEventListener('click',e=>{const item=e.target.closest('[data-iptv-play]');if(!item)return;const x=iptvItems[Number(item.dataset.iptvPlay)];if(!x)return;playerOpen=true;document.getElementById('playerTitle').textContent=x.title;playerMessage.textContent='';document.getElementById('player').classList.add('open');updatePiPButton();attachStream(x.url);});
+(async function restoreIptv(){try{const saved=await readIptvCache();if(saved.length){iptvItems=saved;const counts={live:saved.filter(x=>x.kind==='live').length,movies:saved.filter(x=>x.kind==='movies').length,series:saved.filter(x=>x.kind==='series').length};document.getElementById('iptvStatus').textContent=`تم استعادة ${saved.length} عنصر محفوظ — قنوات: ${counts.live}، أفلام: ${counts.movies}، مسلسلات: ${counts.series}.`;renderIptv();}}catch(e){document.getElementById('iptvStatus').textContent='تعذر استعادة القائمة المحفوظة في هذا المتصفح.';}})();
 renderAll();updatePiPButton();
 </script>
 </body>
